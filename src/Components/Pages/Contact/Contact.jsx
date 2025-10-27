@@ -43,9 +43,25 @@ const contacts = [
 const Contact = () => {
   return (
     <div className={styles.container}>
+      {/* --- HERO --- */}
+      <header className={styles.hero}>
+        <div className={styles.overlay}>
+          <h1>Découvrez l’Afrique de l’Ouest</h1>
+          <p>
+            Explorez les merveilles du Togo, Bénin, Niger, Burkina Faso et Côte d’Ivoire.
+          </p>
+          <div className={styles.heroBtns}>
+            <button>Sites UNESCO</button>
+            <button>Parcs Nationaux</button>
+            <button>Plages Paradisiaques</button>
+          </div>
+        </div>
+      </header>
+
+      {/* --- CONTACTS --- */}
       <h1 className={styles.title}>Nos Agences en Afrique de l’Ouest</h1>
       <p className={styles.subtitle}>
-        Retrouvez-nous dans plusieurs pays d’Afrique de l’Ouest pour une assistance rapide et personnalisée 🌍
+        Retrouvez-nous dans plusieurs pays pour une assistance rapide et personnalisée 🌍
       </p>
 
       <div className={styles.cards}>

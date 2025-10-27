@@ -63,10 +63,10 @@ const Footer = () => {
       <div className={styles.overlay}></div>
 
       <div className={styles.container}>
-        {/* Bloc A propos */}
+        {/* Bloc À propos */}
         <div className={styles.about} data-aos="fade-up">
-          <h2 className={styles.logo}>{t("footer.aboutTitle")}</h2>
-          <p className={styles.description}>{t("footer.aboutText")}</p>
+          <h2 className={styles.logo}>{t("aboutUs")}</h2>
+          <p className={styles.description}>{t("aboutText")}</p>
 
           {/* Réseaux sociaux */}
           <div className={styles.socials}>
@@ -110,13 +110,13 @@ const Footer = () => {
 
         {/* Navigation */}
         <div className={styles.links} data-aos="fade-up" data-aos-delay="150">
-          <h3>{t("footer.navigation")}</h3>
+          <h3>{t("quickLinks")}</h3>
           <ul>
-            <li><Link to="/">{t("footer.home")}</Link></li>
-            <li><Link to="/services">{t("footer.services")}</Link></li>
-            <li><Link to="/decouverte">{t("footer.discover")}</Link></li>
-            <li><Link to="/about">{t("footer.about")}</Link></li>
-            <li><Link to="/contact">{t("footer.contact")}</Link></li>
+            <li><Link to="/">{t("home")}</Link></li>
+            <li><Link to="/services">{t("tourism")}</Link></li>
+            <li><Link to="/decouverte">{t("discover")}</Link></li>
+            <li><Link to="/about">{t("aboutUs")}</Link></li>
+            <li><Link to="/contact">{t("contact")}</Link></li>
           </ul>
         </div>
 
@@ -126,7 +126,7 @@ const Footer = () => {
           data-aos="fade-up"
           data-aos-delay="300"
         >
-          <h3>{t("footer.offices")}</h3>
+          <h3>{t("offices")}</h3>
           <div className={styles.paysGrid}>
             {contacts.map((c, index) => (
               <div key={index} className={styles.paysCard}>
@@ -143,9 +143,10 @@ const Footer = () => {
         </div>
       </div>
 
+      {/* Copyright */}
       <div className={styles.copy}>
         &copy; {new Date().getFullYear()} <span>Groupe ISD AFRIK</span> —{" "}
-        {t("footer.rights")}
+        {t("rights")}
       </div>
     </footer>
   );

@@ -14,16 +14,30 @@ import {
 import styles from "./Navbar.module.css";
 import logo from "../../../Assets/logo.png";
 
+// Liste des langues disponibles
 const languages = [
   { code: "fr", name: "Français" },
   { code: "en", name: "English" },
+  { code: "es", name: "Español" },
   { code: "zh", name: "中文" },
+];
+
+// Liste des pays
+const countries = [
+  { code: "tg", name: "Togo", flag: "https://flagcdn.com/w40/tg.png" },
+  { code: "bj", name: "Bénin", flag: "https://flagcdn.com/w40/bj.png" },
+  { code: "ne", name: "Niger", flag: "https://flagcdn.com/w40/ne.png" },
+  { code: "bf", name: "Burkina Faso", flag: "https://flagcdn.com/w40/bf.png" },
+  { code: "ci", name: "Côte d’Ivoire", flag: "https://flagcdn.com/w40/ci.png" },
 ];
 
 const Navbar = () => {
   const { t, i18n } = useTranslation();
   const [showLangDropdown, setShowLangDropdown] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const [selectedCountry, setSelectedCountry] = useState(countries[0]);
+  const [showCountryDropdown, setShowCountryDropdown] = useState(false);
+
 
   const initialLang = (i18n.language || "fr").split?.("-")?.[0] || "fr";
   const [currentLang, setCurrentLang] = useState(initialLang);
@@ -44,7 +58,7 @@ const Navbar = () => {
         </p>
       </div>
 
-      {/* ====== TOP BAR (logo + langue + user) ====== */}
+      {/* ====== TOP BAR (logo + pays + langue + user) ====== */}
       <div className={styles.topBar}>
         <div className={styles.logoContainer}>
           <img src={logo} alt="Logo" className={styles.logo} />
@@ -55,6 +69,45 @@ const Navbar = () => {
         </div>
 
         <div className={styles.rightControls}>
+          {/* Sélecteur de pays */}
+          <div className={styles.countrySelector}>
+            <button
+  className={styles.countryButton}
+  onClick={() => setShowCountryDropdown((prev) => !prev)}
+>
+              <img
+    src={selectedCountry.flag}
+    alt={selectedCountry.name}
+    className={styles.countryFlag}
+  />
+  <span>{selectedCountry.name}</span>
+</button>
+            <div className={styles.countryDropdown}>
+              {showCountryDropdown && (
+  <div className={styles.countryDropdown}>
+    {countries.map((country) => (
+      <button
+        key={country.code}
+        onClick={() => {
+          setSelectedCountry(country); // sélectionne le pays
+          setShowCountryDropdown(false); // ferme le dropdown
+        }}
+        className={styles.countryOption}
+      >
+        <img
+          src={country.flag}
+          alt={country.name}
+          className={styles.countryFlag}
+        />
+        {country.name}
+      </button>
+    ))}
+  </div>
+)}
+
+            </div>
+          </div>
+
           {/* Sélecteur de langue */}
           <div className={styles.languageSelector}>
             <button
@@ -82,8 +135,6 @@ const Navbar = () => {
               </div>
             )}
           </div>
-
-          
         </div>
       </div>
 
@@ -128,7 +179,7 @@ const Navbar = () => {
           </NavLink>
 
           <NavLink
-            to="/tourism"
+            to="/tourisme"
             className={({ isActive }) =>
               isActive ? `${styles.link} ${styles.active}` : styles.link
             }

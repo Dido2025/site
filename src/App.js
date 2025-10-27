@@ -13,6 +13,8 @@ import Login from "./Components/Pages/Auth/Login";
 import Signup from "./Components/Pages/Auth/Signup";
 import Profil from "./Components/Pages/Auth/Profil";
 import MesReservations from "./Components/Pages/Auth/MesReservations";
+import Tourisme from "./Components/Pages/Tourisme";
+import CircuitTouristique from "./Components/Pages/CircuitTouristique/CircuitTouristique";
 
 function AppContent() {
   const location = useLocation();
@@ -37,6 +39,8 @@ function AppContent() {
         <Route path="/signup" element={<Signup />} />
         <Route path="/profil" element={<Profil />} />
         <Route path="/mes-reservations" element={<MesReservations />} />
+        <Route path="/tourisme" element={<Tourisme />} />
+        <Route path="/circuit" element={<CircuitTouristique />} />
       </Routes>
 
       {!hideLayout && <Footer />}

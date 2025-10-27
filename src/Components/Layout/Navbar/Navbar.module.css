@@ -499,3 +499,52 @@
     transform: translateY(0);
   }
 }
+.countrySelector {
+  position: relative;
+  margin-right: 15px;
+}
+
+.countryButton {
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 8px;
+  color: white;
+}
+
+.countryFlag {
+  width: 25px;
+  height: auto;
+  border-radius: 4px;
+}
+
+.countryDropdown {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.countryOption {
+  background: none;
+  border: none;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  cursor: pointer;
+  color: #000;
+}
+
+.countryOption:hover {
+  background-color: #f0f0f0;
+}

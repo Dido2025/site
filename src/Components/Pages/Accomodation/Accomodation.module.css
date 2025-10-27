@@ -1,215 +1,337 @@
+/* === PAGE GLOBALE === */
+.page {
+  font-family: "Poppins", sans-serif;
+  color: #333;
+  background-color: #f9f9f9;
+}
+
+/* === HERO HEADER === */
+.hero {
+  position: relative;
+  height: 50vh;
+  background: url("../../../Assets/image_8.jpg")center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  padding: 3rem;
+  border-radius: 1rem;
+}
+
+.overlay h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
+}
+
+.overlay p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.heroBtns {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.heroBtns button {
+  background: #ff7e00;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 25px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.heroBtns button:hover {
+  background: #ff9c33;
+}
+
+/* === CONTAINER PRINCIPAL === */
 .container {
   display: flex;
-  padding: 30px;
-  gap: 30px;
-  background: #f9fafc;
+  padding: 2rem 3rem;
+  gap: 2rem;
 }
 
-/* --- SIDEBAR --- */
+/* === SIDEBAR === */
 .sidebar {
-  width: 270px;
-  background: white;
-  border-radius: 15px;
-  padding: 20px;
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.08);
+  width: 25%;
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   height: fit-content;
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
+  position: sticky;
+  top: 2rem;
 }
 
-/* Rechercher */
-.searchBox h3 {
-  margin-bottom: 15px;
+.sidebar h3 {
+  margin-bottom: 1rem;
+  color: #ff7e00;
+  font-size: 1.2rem;
+  border-bottom: 2px solid #ff7e00;
+  padding-bottom: 0.4rem;
 }
 
-.searchBox label {
+.sidebar label {
+  font-weight: 500;
+  margin-top: 0.5rem;
   display: block;
-  font-weight: 600;
-  margin: 8px 0 3px;
 }
 
-.searchBox input,
-.searchBox select {
+.sidebar input[type="text"],
+.sidebar input[type="date"],
+.sidebar select {
   width: 100%;
-  padding: 8px;
+  padding: 0.6rem;
+  margin-bottom: 0.8rem;
   border: 1px solid #ccc;
-  border-radius: 6px;
-  margin-bottom: 5px;
+  border-radius: 8px;
 }
 
 .searchBtn {
-  width: 100%;
-  background: #0c00b4e3;
-  color: #ffff;
+  background-color: #ff7e00;
+  color: white;
   border: none;
-  border-radius: 8px;
-  padding: 10px;
-  margin-top: 10px;
+  width: 100%;
+  padding: 0.8rem;
   font-weight: bold;
+  border-radius: 8px;
   cursor: pointer;
-  transition: background 0.3s;
-}
-.searchBtn:hover {
-  background: #009624;
+  transition: 0.3s;
 }
 
-/* Types d’hébergement */
-.types h3 {
-  margin-bottom: 10px;
+.searchBtn:hover {
+  background-color: #ff9c33;
 }
+
+/* === TYPES D’HÉBERGEMENT === */
 .types ul {
   list-style: none;
   padding: 0;
 }
+
 .types li {
   display: flex;
   justify-content: space-between;
-  padding: 5px 0;
-  font-size: 15px;
-  border-bottom: 1px solid #f1f1f1;
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed #ddd;
+  color: #333;
 }
 
-/* Filtres */
-.filters h3 {
-  margin-bottom: 10px;
-}
-.filters label {
-  font-weight: 600;
-  display: block;
-  margin-bottom: 5px;
-}
+/* === FILTRES === */
 .filters input[type="range"] {
   width: 100%;
 }
+
 .rangeValues {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
-  color: #777;
-}
-.filters h4 {
-  margin-top: 15px;
-  margin-bottom: 8px;
-}
-.options label {
-  display: block;
-  margin-bottom: 5px;
-  font-size: 14px;
+  font-size: 0.9rem;
+  color: #555;
 }
 
-/* --- LIST --- */
+.options label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+/* === LISTE DES HÉBERGEMENTS === */
 .list {
   flex: 1;
 }
 
 .list h2 {
-  margin-bottom: 15px;
+  margin-bottom: 1.5rem;
+  color: #222;
 }
 
+/* === GRID === */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 25px;
+  gap: 1.8rem;
 }
 
-/* --- CARD --- */
+/* === CARD === */
 .card {
-  background: linear-gradient(135deg, #fdfeff, #e7e7e7);;
-  /* color: #0c00b4e3; */
-  border-radius: 20px;
-  padding: 20px;
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: all 0.3s;
   position: relative;
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s;
 }
+
 .card:hover {
   transform: translateY(-5px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
 }
 
-.header {
-  display: flex;
-  justify-content: space-between;
+/* === IMAGE === */
+.imageWrapper {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
 }
 
+.imageWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.imageWrapper:hover img {
+  transform: scale(1.1);
+}
+
+/* === BADGES === */
 .reduction {
-  background: #ff4d4d;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #ff4b2b;
   color: white;
-  padding: 4px 8px;
-  border-radius: 8px;
-  font-size: 13px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.85rem;
+  border-radius: 5px;
+  font-weight: bold;
 }
 
 .type {
-  background: #0c00b4e3;
-  color: #ffff;
-  padding: 4px 8px;
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(255, 126, 0, 0.9);
+  color: white;
+  padding: 0.3rem 0.7rem;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: 0.85rem;
 }
 
-.icone {
-  font-size: 45px;
-  text-align: center;
-  margin: 15px 0;
+/* === INFOS === */
+.card h3 {
+  margin: 1rem;
+  font-size: 1.2rem;
+  color: #222;
 }
 
 .location {
   display: flex;
   align-items: center;
   gap: 5px;
+  color: #555;
+  margin: 0 1rem;
+  font-size: 0.95rem;
 }
 
 .distance {
-  font-size: 14px;
-  color: #0c00b4e3;
+  margin: 0 1rem;
+  font-size: 0.9rem;
+  color: #777;
 }
 
+/* === STARS === */
 .stars {
-  margin: 10px 0;
-  font-size: 15px;
+  margin: 0.5rem 1rem;
+  font-size: 0.95rem;
+  color: #ffb400;
 }
 
+.stars span {
+  color: #555;
+  margin-left: 0.3rem;
+  font-size: 0.85rem;
+}
+
+/* === OPTIONS ICONES === */
 .optionsList {
   display: flex;
-  gap: 10px;
-  font-size: 18px;
-  margin-bottom: 10px;
+  gap: 0.8rem;
+  font-size: 1.1rem;
+  color: #ff7e00;
+  margin: 0.5rem 1rem;
 }
 
+/* === PRIX === */
 .prix {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 0.5rem;
+  margin: 0.8rem 1rem;
 }
 
 .ancienPrix {
   text-decoration: line-through;
-  color: #0c00b4e3;
+  color: #888;
 }
 
 .nouveauPrix {
-  font-size: 22px;
+  font-size: 1.3rem;
   font-weight: bold;
+  color: #ff4b2b;
 }
 
 .unit {
-  font-size: 13px;
+  font-size: 0.85rem;
+  color: #666;
 }
 
+/* === BOUTON === */
 .btn {
-  width: 100%;
-  background: #0c00b4e3;
+  background: #ff7e00;
   color: white;
   border: none;
-  border-radius: 10px;
-  padding: 10px;
-  margin-top: 15px;
+  padding: 0.8rem;
+  margin: 1rem;
+  border-radius: 8px;
+  width: calc(100% - 2rem);
+  font-weight: 600;
   cursor: pointer;
-  font-weight: bold;
   transition: background 0.3s;
 }
+
 .btn:hover {
-  background: #0c00b4e3;
-  color: #faa70d;
+  background: #ff9c33;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 992px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    height: 40vh;
+  }
+
+  .overlay h1 {
+    font-size: 1.8rem;
+  }
+
+  .overlay p {
+    font-size: 1rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
 }
