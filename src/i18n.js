@@ -19,12 +19,12 @@ i18n
           contact: "Contact",
 
           // HERO SECTION
-          hero1: "Akwaba Africa : La plateforme africaine de réservation en ligne",
-          hero2: "Réservez votre prochain voyage en Afrique",
-          hero3: "Votre aventure commence ici",
-          hero4: "Voyagez, explorez et profitez",
-          hero5: "Akwaba Africa : Votre voyage, notre passion !",
-          hero6: "Réservez votre prochain voyage en Afrique",
+          hero1: "Akwaba Africa, la première Plateforme Africaine tout-en-un de réservation en ligne, d’hébergements, de voyage de location de véhicules et de services touristiques",
+          hero2: "Séjournez, savourez, profitez. Hôtels, appartements, villas, maisons et restaurants à portée de clic. Akwaba Africa, votre clé du confort et de l’élégance",
+          hero3: "Prenez votre envol avec Akwaba Africa ! Trouvez le bon vol, au bon moment, au meilleur prix. Voyagez sereinement, l’Afrique vous attend",
+          hero4: "Explorez l’Afrique en toute liberté ! De la citadine au 4x4, trouvez le véhicule idéal pour vos aventures. Akwaba Africa, votre partenaire de route",
+          hero5: "Découvrez l’Afrique autrement ! Circuits, excursions et expériences uniques avec Akwaba Africa — votre passeport pour l’aventure. ",
+          hero6: "Voyagez au cœur de l’Afrique authentique. Des destinations de rêve, des expériences inoubliables, une organisation sur mesure. Akwaba Africa, l’art de voyager autrement ",
           bookNow: "Réserver maintenant",
 
           // DISCOVER SECTION

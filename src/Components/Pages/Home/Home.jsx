@@ -105,7 +105,7 @@ useEffect(() => {
   useEffect(() => {
     const interval = setInterval(
       () => setCurrentIndex((prev) => (prev + 1) % images.length),
-      3000
+      9000
     );
 
     AOS.init({

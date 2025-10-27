@@ -39,7 +39,7 @@
 
 .textContainer {
   position: absolute;
-  top: 50%;
+  top: 40%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 2;
@@ -50,15 +50,16 @@
 }
 
 .title {
-  font-size: clamp(1.6rem, 4vw, 3.5rem);
+  font-size: 2rem;
   font-weight: 900;
+  padding-top: -120px;
   margin-bottom: 12px;
   color: #ffffff;
   text-shadow: 0 6px 18px rgba(0,0,0,0.45);
 }
 
 .description {
-  font-size: 1.05rem;
+  font-size: 10px;
   margin-bottom: 24px;
   color: #f0f4f8;
   text-shadow: 0 4px 12px rgba(0,0,0,0.35);

@@ -3,7 +3,7 @@
   --text: #0f1724;
   --muted: #52525b;
   --white: #fff;
-  --yellow: #faa70d;
+  --yellow: #d88c00;
   --shadow: rgba(15, 23, 36, 0.08);
 }
 
@@ -19,12 +19,12 @@
 
 /* ===== BARRE D’ALERTE (SITE EN CONSTRUCTION) ===== */
 .alertBar {
-  background-color: #faa70d;
+  background-color: #d88c00;
   background-size: 200% 100%;
   animation: gradientMove 5s linear infinite;
-  color: var(--white);
+  color: #003366;
   text-align: center;
-  font-weight: 700;
+  font-weight: 900;
   font-size: 1rem;
   padding: 0.4rem 0;
   position: relative;

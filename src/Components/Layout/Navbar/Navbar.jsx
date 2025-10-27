@@ -53,8 +53,8 @@ const Navbar = () => {
       {/* ====== BARRE D’ALERTE ====== */}
       <div className={styles.alertBar}>
         <p className={styles.alertText}>
-          🚧 Le site Akwaba Africa est actuellement en construction. Merci de
-          votre patience ! 🚀
+          🚧 Akwaba Africa est actuellement en construction. Merci de
+          votre patience ! (+228) 70738319 / (+229) 0165238921/ akwabaafrica2025@gmail.com / contact@akwaba-africa.com🚀
         </p>
       </div>
 
