@@ -38,7 +38,7 @@ const FlightSearch = () => {
       {/* === HERO === */}
       <header className={styles.hero}>
         <div className={styles.overlay}>
-          <h1>Explorez l’Afrique de l’Ouest</h1>
+          <h1>AKWABA AFRICA/RESERVATION DE VOL</h1>
           <p>
             Découvrez les merveilles naturelles, culturelles et historiques du
             Togo, du Bénin et du Niger.
