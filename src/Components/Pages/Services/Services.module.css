@@ -1,0 +1,234 @@
+/*
+File: Home.module.css
+Règles CSS Modules pour la page d'accueil. Adaptez les couleurs, polices et
+breakpoints selon la charte graphique Akwaba Africa.
+*/
+
+:root {
+  --accent: #0066cc;
+  --muted: #6b7280;
+  --bg: #ffffff;
+  --card-bg: #f8fafc;
+  --radius: 12px;
+}
+
+.page {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--bg);
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(180deg, rgba(0,102,204,0.08), transparent);
+  padding: 48px 16px;
+}
+
+.heroInner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  gap: 20px;
+}
+
+.title {
+  font-size: 2.25rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.searchForm {
+  background: white;
+  padding: 16px;
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(12, 18, 31, 0.06);
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.input, .select {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e6e9ee;
+  font-size: 0.95rem;
+}
+
+.searchBtn {
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.quickFilters {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.filterBtn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px dashed #e6e9ee;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.srOnly {
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
+
+/* FEATURES */
+.features {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+.sectionTitle {
+  font-size: 1.25rem;
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.card {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--card-bg);
+  align-items: center;
+}
+
+.cardIcon {
+  font-size: 1.6rem;
+  min-width: 48px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+}
+
+.cardTitle {
+  margin: 0 0 6px 0;
+  font-weight: 700;
+}
+
+.cardText {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* HOW IT WORKS */
+.howItWorks {
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.02));
+  padding: 28px 16px;
+}
+
+.steps {
+  max-width: 800px;
+  margin: 0 auto;
+  padding-left: 20px;
+}
+
+.steps li {
+  margin: 10px 0;
+}
+
+/* PARTNERS */
+.partners {
+  max-width: 1100px;
+  margin: 24px auto 56px;
+  padding: 0 16px;
+}
+
+.partnerRow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.partnerCard {
+  flex: 1 1 160px;
+  background: var(--card-bg);
+  padding: 16px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.partnerNumber {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.partnerLabel {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* FOOTER */
+.footer {
+  border-top: 1px solid #eef2f7;
+  padding: 18px 16px;
+}
+
+.footerInner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer a {
+  margin-left: 12px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 880px) {
+  .fieldRow {
+    grid-template-columns: 1fr;
+  }
+  .footerInner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.75rem;
+  }
+}

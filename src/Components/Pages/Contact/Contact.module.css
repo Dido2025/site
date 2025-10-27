@@ -1,0 +1,157 @@
+.container {
+  text-align: center;
+  padding: 60px 20px;
+  background: #f8faff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* === IMAGE EN FILIGRANE FIXE === */
+.container::before {
+  content: "";
+  position: fixed; /* ✅ rend l’image fixe même au scroll */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("../../../Assets/Slide4.1.jpg"); /* ton image */
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  opacity: 0.18; /* 🌟 plus visible qu’avant (0.08 → 0.18) */
+  z-index: 0;
+  pointer-events: none;
+  filter: grayscale(60%) contrast(120%) brightness(95%);
+}
+
+/* === CONTENU AU-DESSUS === */
+.title,
+.subtitle,
+.cards {
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #002b9b;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: #333;
+  margin-bottom: 50px;
+  max-width: 700px;
+  margin-inline: auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  justify-content: center;
+  align-items: stretch;
+  position: relative;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.9); /* un léger effet de verre pour contraster sur le filigrane */
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  padding: 25px;
+  transition: all 0.3s ease;
+  transform: translateY(20px);
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+  backdrop-filter: blur(4px);
+}
+
+.card:nth-child(odd) {
+  animation-delay: 0.1s;
+}
+.card:nth-child(even) {
+  animation-delay: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card h2 {
+  color: #002b9b;
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.infoRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.textInfo {
+  flex: 1;
+  text-align: left;
+}
+
+.textInfo p {
+  margin: 6px 0;
+  color: #555;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon {
+  color: #002b9b;
+  font-size: 1.1rem;
+}
+
+.map {
+  flex: 1;
+  min-width: 260px;
+}
+
+/* === Animation === */
+@keyframes fadeUp {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .infoRow {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .textInfo {
+    text-align: center;
+  }
+
+  .map iframe {
+    height: 180px;
+  }
+
+  .container::before {
+    background-size: contain; /* ✅ meilleure adaptation sur mobile */
+    opacity: 0.22; /* un peu plus visible sur petits écrans */
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 1.8rem;
+  }
+}

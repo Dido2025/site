@@ -1,0 +1,67 @@
+.discoverSection {
+  text-align: center;
+  padding: 60px 20px;
+
+  /* === IMAGE DE FOND FIXE === */
+  background-image: url("../../../Assets/image-24.jpg"); /* ou ton import en inline style (voir plus bas) */
+  background-repeat: no-repeat;
+  background-size: contain; /* ou cover selon ton effet souhaité */
+  background-position: center;
+  background-attachment: fixed; /* ✅ rend le fond fixe pendant le défilement */
+  opacity: 0.8;
+  
+  /* Couleur de fond pour contraste */
+  background-color: #f8faff;
+  position: relative;
+  z-index: 1;
+  
+}
+
+
+.title {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 50px;
+}
+
+.highlight {
+  color: #002b9b;
+  font-weight: 800;
+}
+
+.cardContainer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.card {
+  width: 220px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(0px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.cardImage {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  color: #333;
+  font-weight: 500;
+  padding: 15px;
+  margin: 0;
+}

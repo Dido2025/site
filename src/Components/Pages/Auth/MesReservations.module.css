@@ -1,0 +1,183 @@
+.container {
+  padding: 2rem 4rem;
+  font-family: "Poppins", sans-serif;
+  background-color: #f8fafc;
+  min-height: 100vh;
+}
+
+.title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.subtitle {
+  color: #64748b;
+  margin-bottom: 1.5rem;
+}
+
+.filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.filterBtn {
+  border: 1px solid #cbd5e1;
+  background-color: white;
+  color: #475569;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.filterBtn:hover {
+  background-color: #e2e8f0;
+}
+
+.active {
+  background-color: #0284c7;
+  color: white;
+  border-color: #0284c7;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.card {
+  display: flex;
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.image {
+  width: 260px;
+  height: 180px;
+  object-fit: cover;
+}
+
+.details {
+  flex: 1;
+  padding: 1.2rem 1.5rem;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.status {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.confirmed {
+  background-color: #dcfce7;
+  color: #16a34a;
+}
+
+.pending {
+  background-color: #fef9c3;
+  color: #ca8a04;
+}
+
+.cancelled {
+  background-color: #fee2e2;
+  color: #dc2626;
+}
+
+.location {
+  color: #64748b;
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.3rem;
+  margin-top: 0.8rem;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.actions {
+  margin-top: 1rem;
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.btnPrimary {
+  background-color: #0284c7;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btnCancel {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btnLight {
+  border: 1px solid #cbd5e1;
+  background-color: #f8fafc;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  color: #475569;
+  cursor: pointer;
+}
+
+.btnPrimary:hover {
+  background-color: #0369a1;
+}
+
+.btnCancel:hover {
+  background-color: #b91c1c;
+}
+
+.btnLight:hover {
+  background-color: #e2e8f0;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .card {
+    flex-direction: column;
+  }
+  .image {
+    width: 100%;
+    height: 200px;
+  }
+  .filters {
+    flex-wrap: wrap;
+  }
+}

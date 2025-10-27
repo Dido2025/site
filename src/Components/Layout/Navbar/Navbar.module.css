@@ -1,0 +1,501 @@
+:root {
+  --primary-blue: #003366; /* bleu unifié du logo et navbar */
+  --text: #0f1724;
+  --muted: #52525b;
+  --white: #fff;
+  --yellow: #faa70d;
+  --shadow: rgba(15, 23, 36, 0.08);
+}
+
+/* ===== STRUCTURE ===== */
+.navbarContainer {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background: var(--white);
+  box-shadow: 0 3px 8px var(--shadow);
+}
+
+/* ===== BARRE D’ALERTE (SITE EN CONSTRUCTION) ===== */
+.alertBar {
+  background-color: #faa70d;
+  background-size: 200% 100%;
+  animation: gradientMove 5s linear infinite;
+  color: var(--white);
+  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 0.4rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Texte qui défile horizontalement */
+.alertText {
+  display: inline-block;
+  white-space: nowrap;
+  animation: scrollText 15s linear infinite;
+}
+
+/* Animation du défilement du texte */
+@keyframes scrollText {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* Animation du fond en dégradé mouvant */
+@keyframes gradientMove {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Version mobile : texte plus petit et vitesse réduite */
+@media (max-width: 700px) {
+  .alertText {
+    font-size: 0.85rem;
+    animation-duration: 20s;
+  }
+}
+
+
+/* ===== BARRE SUPÉRIEURE ===== */
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 1.8rem; /* plus mince qu’avant */
+  background: #fff;
+  border-bottom: 2px solid var(--primary-blue);
+  height: 65px; /* hauteur réduite pour équilibrer avec la navbar bleue */
+}
+
+.logoContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo {
+  width: 7rem;
+  height: 3.8rem;
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.06);
+}
+
+/* ===== TITRE ===== */
+.brand {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.akwaba {
+  color: var(--primary-blue);
+}
+
+.africa {
+  color: var(--yellow);
+}
+
+/* ===== FLAGS ===== */
+.flags {
+  display: flex; /* une seule ligne horizontale */
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.flags img {
+  width: 30px;
+  height: 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid #ddd;
+}
+
+.flags img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+/* ===== BARRE INFÉRIEURE ===== */
+.navbar {
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #00172e, #003366);
+  padding: 0.7rem 1rem;
+  gap: 2.2rem;
+  transition: all 0.3s ease;
+}
+
+/* ===== LIENS ===== */
+.link {
+  position: relative;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.4px;
+  padding-bottom: 6px;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.link:hover {
+  transform: translateY(-2px);
+  color: var(--yellow);
+}
+
+/* ===== UNDERLINE EFFET DYNAMIQUE ===== */
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--yellow);
+  border-radius: 3px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+}
+
+.link:hover::after {
+  transform: scaleX(1);
+  opacity: 0.7;
+}
+
+/* ===== LIEN ACTIF ===== */
+.link.active {
+  color: var(--yellow);
+}
+
+.link.active::after {
+  transform: scaleX(1);
+  opacity: 1;
+  background: var(--yellow);
+}
+
+/* Animation d’apparition (au chargement de la page) */
+@keyframes underlineIn {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .navbar {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .topBar {
+    flex-direction: column;
+    gap: 0.4rem;
+    height: auto;
+    padding: 0.5rem 1rem;
+  }
+
+  .flags {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .logo {
+    width: 6rem;
+    height: 3.3rem;
+  }
+
+  .brand {
+    font-size: 1.4rem;
+  }
+
+  .flags img {
+    width: 28px;
+    height: 18px;
+  }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.languageSelector {
+  position: relative;
+  cursor: pointer;
+}
+
+.flagMain {
+  width: 28px;
+  border-radius: 4px;
+  transition: transform 0.3s ease;
+}
+
+.flagMain:hover {
+  transform: scale(1.15);
+}
+
+.dropdown {
+  position: absolute;
+  top: 35px;
+  right: 0;
+  background: white;
+  padding: 6px 10px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 10;
+}
+
+.flagOption {
+  width: 25px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.flagOption:hover {
+  transform: scale(1.2);
+}
+
+
+/* ===== AUTH BUTTONS (dans la navbar bleue) ===== */
+.authButtons {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.authButton {
+  color: var(--white);
+  background: transparent;
+  border: 2px solid var(--white);
+  padding: 0.4rem 1rem;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.authButton:hover {
+  background: var(--white);
+  color: var(--primary-blue);
+  transform: translateY(-2px);
+}
+
+/* ===== Bouton principal (Inscription) ===== */
+.authButtonPrimary {
+  color: var(--primary-blue);
+  background: var(--yellow);
+  border: 2px solid var(--yellow);
+  padding: 0.4rem 1rem;
+  border-radius: 25px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.authButtonPrimary:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--primary-blue);
+  transform: translateY(-2px);
+}
+
+/* ===== Structure interne du nav ===== */
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 2.2rem;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  .authButtons {
+    margin: 0.8rem 0 0 0;
+    justify-content: center;
+    width: 100%;
+  }
+}
+/* ===== LANG SELECTOR ===== */
+.languageSelector {
+  position: relative;
+  display: inline-block;
+}
+
+.langButton {
+  background: var(--primary-blue);
+  color: var(--white);
+  border: 2px solid var(--primary-blue);
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.langButton:hover {
+  background: var(--yellow);
+  color: var(--primary-blue);
+  transform: translateY(-2px);
+}
+
+/* ===== DROPDOWN LIST ===== */
+.langDropdown {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  background: var(--white);
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: fadeIn 0.25s ease;
+  z-index: 50;
+}
+
+.langDropdownButton {
+  padding: 0.5rem 1.2rem;
+  background: transparent;
+  border: none;
+  color: var(--primary-blue);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.langDropdownButton:hover {
+  background: var(--primary-blue);
+  color: var(--white);
+  padding-left: 1.4rem;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .languageSelector {
+    margin-top: 0.4rem;
+  }
+
+  .langButton {
+    padding: 0.3rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .langDropdownButton {
+    font-size: 0.85rem;
+  }
+}
+
+
+/* === USER MENU === */
+.rightControls {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  position: relative;
+}
+
+.userMenu {
+  position: relative;
+}
+
+.userIcon {
+  font-size: 2rem;
+  color: #fcfcfc;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.userIcon:hover {
+  color: #d1b200;
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  background-color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+  width: 200px;
+  padding: 0.5rem 0;
+  z-index: 100;
+  animation: fadeIn 0.3s ease;
+}
+
+.dropdownItem {
+  display: block;
+  padding: 0.7rem 1rem;
+  color: #334155;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s ease, color 0.2s ease;
+}
+
+.dropdownItem:hover {
+  background-color: #f1f5f9;
+  color: #0284c7;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
