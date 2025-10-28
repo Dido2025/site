@@ -7,6 +7,7 @@ import {
   FaLinkedinIn,
   FaPhone,
   FaEnvelope,
+  FaYoutube
 } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import AOS from "aos";
@@ -71,7 +72,7 @@ const Footer = () => {
           {/* Réseaux sociaux */}
           <div className={styles.socials}>
             <a
-              href="https://www.facebook.com/groupeisdafrik123/?locale=fr_FR"
+              href="https://www.facebook.com/share/16F7Qkbf9N/?mibextid=wwXIfr"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Facebook"
@@ -80,7 +81,7 @@ const Footer = () => {
             </a>
 
             <a
-              href="https://x.com/groupeisdafrik?lang=ar-x-fm"
+              href="https://x.com/akwabaafricaof?s=21"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="X (anciennement Twitter)"
@@ -89,7 +90,7 @@ const Footer = () => {
             </a>
 
             <a
-              href="https://www.instagram.com/groupe_isd_afrik/?hl=fr"
+              href="https://www.instagram.com/akwabaafrica?igsh=MXR1dWJ4eGlxNmxuMg%3D%3D&utm_source=qr"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
@@ -98,12 +99,20 @@ const Footer = () => {
             </a>
 
             <a
-              href="https://www.linkedin.com/company/groupe-isd-afrik/?originalSubdomain=tg"
+              href="https://www.linkedin.com/company/akwaba-africa/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
             >
               <FaLinkedinIn />
+            </a>
+            <a
+              href="http://www.youtube.com/@AkwabaAfrica"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+            >
+              <FaYoutube />
             </a>
           </div>
         </div>
