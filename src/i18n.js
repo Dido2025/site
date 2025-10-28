@@ -257,7 +257,89 @@ i18n
     "cotedivoire": "Côte d’Ivoire",
     "burkinafaso": "Burkina Faso",
     "niger": "Niger",
-  } 
+  },
+ "profil": {
+    "title": "Mon Profil",
+    "subtitle": "Gérez vos informations personnelles et préférences",
+    "personalInfo": "Informations personnelles",
+    "security": "Sécurité",
+    "preferences": "Préférences",
+    "edit": "Modifier",
+    "save": "Enregistrer",
+    "firstname": "Prénom",
+    "lastname": "Nom",
+    "email": "Email",
+    "phone": "Téléphone",
+    "birthdate": "Date de naissance",
+    "nationality": "Nationalité",
+    "address": "Adresse",
+    "emergencyContact": "Contact d'urgence",
+    "securityText": "Changez votre mot de passe et gérez vos paramètres de sécurité ici.",
+    "preferencesText": "Définissez vos préférences d'affichage et de notifications ici."
+  },
+
+  // mes reservations
+  "reservations": {
+  "title": "Mes Réservations",
+  "subtitle": "Gérez et suivez toutes vos réservations",
+  "filters": {
+    "all": "Toutes",
+    "confirmed": "Confirmée",
+    "pending": "En attente",
+    "cancelled": "Annulée"
+  },
+  "labels": {
+    "reference": "Référence",
+    "totalPrice": "Prix total",
+    "startDate": "Date de début",
+    "endDate": "Date de fin"
+  },
+  "buttons": {
+    "details": "Voir détails",
+    "cancel": "Annuler",
+    "download": "Télécharger",
+    "support": "Support"
+  },
+  "types": {
+    "vol": "Vol",
+    "hebergement": "Hébergement",
+    "circuit": "Circuit",
+    "location": "Location"
+  }
+}, 
+
+ "login": {
+    "welcomeBack": "Bon retour !",
+    "connectToAccount": "Connectez-vous pour accéder à votre compte",
+    "email": "Adresse email",
+    "emailPlaceholder": "votre@email.com",
+    "password": "Mot de passe",
+    "passwordPlaceholder": "********",
+    "rememberMe": "Se souvenir de moi",
+    "forgotPassword": "Mot de passe oublié ?",
+    "signIn": "Se connecter",
+    "noAccount": "Vous n’avez pas de compte ?",
+    "createAccount": "Créer un compte",
+    "exploreAfricaTitle": "Explorez l’Afrique avec nous",
+    "exploreAfricaText": "Découvrez des destinations extraordinaires et vivez des expériences inoubliables."
+  },
+  "signup": {
+    "heroTitle": "Commencez votre aventure",
+    "heroSubtitle": "Découvrez des offres uniques et réservez en quelques clics.",
+    "title": "Créer un compte",
+    "subtitle": "Inscrivez-vous pour commencer votre aventure",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "email": "Adresse email",
+    "phone": "Téléphone",
+    "country": "Pays",
+    "password": "Mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "acceptTerms": "J’accepte les conditions d’utilisation",
+    "submit": "Créer mon compte",
+    "alreadyAccount": "Déjà un compte ?",
+    "signIn": "Se connecter"
+  },
         },
       },
 
@@ -506,7 +588,87 @@ i18n
     "niger": "Niger",
     
   },
+ "profil": {
+    "title": "My Profile",
+    "subtitle": "Manage your personal information and preferences",
+    "personalInfo": "Personal Information",
+    "security": "Security",
+    "preferences": "Preferences",
+    "edit": "Edit",
+    "save": "Save",
+    "firstname": "First Name",
+    "lastname": "Last Name",
+    "email": "Email",
+    "phone": "Phone",
+    "birthdate": "Date of Birth",
+    "nationality": "Nationality",
+    "address": "Address",
+    "emergencyContact": "Emergency Contact",
+    "securityText": "Change your password and manage security settings here.",
+    "preferencesText": "Set your display and notification preferences here."
+  },
+"reservations": {
+  "title": "My Reservations",
+  "subtitle": "Manage and track all your bookings",
+  "filters": {
+    "all": "All",
+    "confirmed": "Confirmed",
+    "pending": "Pending",
+    "cancelled": "Cancelled"
+  },
+  "labels": {
+    "reference": "Reference",
+    "totalPrice": "Total Price",
+    "startDate": "Start Date",
+    "endDate": "End Date"
+  },
+  "buttons": {
+    "details": "View Details",
+    "cancel": "Cancel",
+    "download": "Download",
+    "support": "Support"
+  },
+  "types": {
+    "vol": "Flight",
+    "hebergement": "Accommodation",
+    "circuit": "Tour",
+    "location": "Rental"
+  }
+},
 
+"login": {
+    "welcomeBack": "Welcome back!",
+    "connectToAccount": "Sign in to access your account",
+    "email": "Email address",
+    "emailPlaceholder": "your@email.com",
+    "password": "Password",
+    "passwordPlaceholder": "********",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot password?",
+    "signIn": "Sign In",
+    "noAccount": "Don't have an account?",
+    "createAccount": "Create an account",
+    "exploreAfricaTitle": "Explore Africa with us",
+    "exploreAfricaText": "Discover amazing destinations and unforgettable experiences."
+  },
+
+  "signup": {
+    "heroTitle": "Start your adventure",
+    "heroSubtitle": "Discover unique offers and book in just a few clicks.",
+    "title": "Create an account",
+    "subtitle": "Sign up to start your adventure",
+    "firstName": "First Name",
+    "lastName": "Last Name",
+    "email": "Email",
+    "phone": "Phone",
+    "country": "Country",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "acceptTerms": "I accept the terms and conditions",
+    "submit": "Create Account",
+    "alreadyAccount": "Already have an account?",
+    "signIn": "Sign In"
+  },
         },
       },
 
@@ -746,6 +908,90 @@ i18n
     "niger": "尼日尔", 
     
   },
+  "profil": {
+    "title": "我的个人资料",
+    "subtitle": "管理您的个人信息和偏好设置",
+    "personalInfo": "个人信息",
+    "security": "安全",
+    "preferences": "偏好设置",
+    "edit": "编辑",
+    "save": "保存",
+    "firstname": "名字",
+    "lastname": "姓氏",
+    "email": "电子邮件",
+    "phone": "电话",
+    "birthdate": "出生日期",
+    "nationality": "国籍",
+    "address": "地址",
+    "emergencyContact": "紧急联系人",
+    "securityText": "在此更改您的密码并管理安全设置。",
+    "preferencesText": "在此设置您的显示和通知偏好。"
+  },
+  // mes reservations
+  "reservations": {
+  "title": "我的预订",
+  "subtitle": "管理并跟踪您的所有预订",
+  "filters": {
+    "all": "全部",
+    "confirmed": "已确认",
+    "pending": "待处理",
+    "cancelled": "已取消"
+  },
+  "labels": {
+    "reference": "参考号",
+    "totalPrice": "总价",
+    "startDate": "开始日期",
+    "endDate": "结束日期"
+  },
+  "buttons": {
+    "details": "查看详情",
+    "cancel": "取消",
+    "download": "下载",
+    "support": "支持"
+  },
+  "types": {
+    "vol": "航班",
+    "hebergement": "住宿",
+    "circuit": "旅游路线",
+    "location": "租赁"
+  }
+},
+
+"login": {
+    "welcomeBack": "欢迎回来！",
+    "connectToAccount": "登录以访问您的账户",
+    "email": "电子邮箱",
+    "emailPlaceholder": "your@email.com",
+    "password": "密码",
+    "passwordPlaceholder": "********",
+    "rememberMe": "记住我",
+    "forgotPassword": "忘记密码？",
+    "signIn": "登录",
+    "noAccount": "还没有账户？",
+    "createAccount": "创建账户",
+    "exploreAfricaTitle": "与我们一起探索非洲",
+    "exploreAfricaText": "发现惊艳的目的地，体验难忘的旅行。"
+  },
+
+  
+  "signup": {
+    "heroTitle": "开始您的冒险",
+    "heroSubtitle": "发现独家优惠，只需几次点击即可预订。",
+    "title": "创建账户",
+    "subtitle": "注册以开始您的冒险",
+    "firstName": "名字",
+    "lastName": "姓氏",
+    "email": "电子邮箱",
+    "phone": "电话",
+    "country": "国家",
+    "password": "密码",
+    "confirmPassword": "确认密码",
+    "acceptTerms": "我接受使用条款",
+    "submit": "创建账户",
+    "alreadyAccount": "已有账户？",
+    "signIn": "登录"
+  }
+
         },
       },
 
@@ -988,6 +1234,91 @@ i18n
     "burkinafaso": "Burkina Faso",
     "niger": "Níger",
   },
+
+  "profil": {
+    "title": "Mi Perfil",
+    "subtitle": "Gestiona tu información personal y preferencias",
+    "personalInfo": "Información personal",
+    "security": "Seguridad",
+    "preferences": "Preferencias",
+    "edit": "Editar",
+    "save": "Guardar",
+    "firstname": "Nombre",
+    "lastname": "Apellido",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "birthdate": "Fecha de nacimiento",
+    "nationality": "Nacionalidad",
+    "address": "Dirección",
+    "emergencyContact": "Contacto de emergencia",
+    "securityText": "Cambia tu contraseña y gestiona tus ajustes de seguridad aquí.",
+    "preferencesText": "Configura tus preferencias de visualización y notificaciones aquí."
+  },
+
+  // mes reservations
+  "reservations": {
+  "title": "Mis Reservas",
+  "subtitle": "Gestiona y sigue todas tus reservas",
+  "filters": {
+    "all": "Todas",
+    "confirmed": "Confirmada",
+    "pending": "Pendiente",
+    "cancelled": "Cancelada"
+  },
+  "labels": {
+    "reference": "Referencia",
+    "totalPrice": "Precio total",
+    "startDate": "Fecha de inicio",
+    "endDate": "Fecha de fin"
+  },
+  "buttons": {
+    "details": "Ver detalles",
+    "cancel": "Cancelar",
+    "download": "Descargar",
+    "support": "Soporte"
+  },
+  "types": {
+    "vol": "Vuelo",
+    "hebergement": "Alojamiento",
+    "circuit": "Circuito",
+    "location": "Alquiler"
+  }
+},
+
+"login": {
+    "welcomeBack": "¡Bienvenido de nuevo!",
+    "connectToAccount": "Inicia sesión para acceder a tu cuenta",
+    "email": "Correo electrónico",
+    "emailPlaceholder": "tu@email.com",
+    "password": "Contraseña",
+    "passwordPlaceholder": "********",
+    "rememberMe": "Recuérdame",
+    "forgotPassword": "¿Olvidaste tu contraseña?",
+    "signIn": "Iniciar sesión",
+    "noAccount": "¿No tienes una cuenta?",
+    "createAccount": "Crear una cuenta",
+    "exploreAfricaTitle": "Explora África con nosotros",
+    "exploreAfricaText": "Descubre destinos increíbles y vive experiencias inolvidables."
+  },
+
+  "signup": {
+    "heroTitle": "Comienza tu aventura",
+    "heroSubtitle": "Descubre ofertas únicas y reserva en pocos clics.",
+    "title": "Crear cuenta",
+    "subtitle": "Regístrate para comenzar tu aventura",
+    "firstName": "Nombre",
+    "lastName": "Apellido",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "country": "País",
+    "password": "Contraseña",
+    "confirmPassword": "Confirmar Contraseña",
+    "acceptTerms": "Acepto los términos y condiciones",
+    "submit": "Crear Cuenta",
+    "alreadyAccount": "¿Ya tienes una cuenta?",
+    "signIn": "Iniciar sesión"
+  }
+
         },
       },
     },

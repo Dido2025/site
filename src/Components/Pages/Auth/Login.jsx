@@ -3,8 +3,11 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaEnvelope, FaLock } from "react-icons/fa";
 import styles from "./Login.module.css";
+import { useTranslation } from "react-i18next";
 
 const Login = () => {
+  const { t } = useTranslation();
+
   const [form, setForm] = useState({ email: "", password: "", remember: false });
 
   const handleChange = (e) => {
@@ -23,11 +26,11 @@ const Login = () => {
       {/* LEFT: formulaire */}
       <div className={styles.left}>
         <h1 className={styles.logo}>Akwaba Africa</h1>
-        <h2>Bon retour !</h2>
-        <p>Connectez-vous pour accéder à votre compte</p>
+        <h2>{t("login.welcomeBack")}</h2>
+<p>{t("login.connectToAccount")}</p>
 
         <form className={styles.form} onSubmit={handleSubmit} noValidate>
-          <label className={styles.label}>Adresse email</label>
+          <label className={styles.label}>{t("login.email")}</label>
           <div className={styles.inputGroup}>
             <span className={styles.inputIcon}><FaEnvelope /></span>
             <input
@@ -40,7 +43,7 @@ const Login = () => {
             />
           </div>
 
-          <label className={styles.label}>Mot de passe</label>
+          <label className={styles.label}>{t("login.password")}</label>
           <div className={styles.inputGroup}>
             <span className={styles.inputIcon}><FaLock /></span>
             <input
@@ -61,13 +64,13 @@ const Login = () => {
                 checked={form.remember}
                 onChange={handleChange}
               />
-              <span>Se souvenir de moi</span>
+              <span>{t("login.rememberMe")}</span>
             </label>
 
-            <Link to="/forgot" className={styles.forgot}>Mot de passe oublié ?</Link>
+            <Link to="/forgot" className={styles.forgot}>{t("login.forgotPassword")} ?</Link>
           </div>
 
-          <button type="submit" className={styles.submitBtn}>Se connecter</button>
+          <button type="submit" className={styles.submitBtn}> {t("login.signIn")}</button>
         </form>
 
         {/* <div className={styles.social}>
@@ -78,16 +81,16 @@ const Login = () => {
           </div>
         </div> */}
 
-        <p className={styles.bottomText}>
-          Vous n’avez pas de compte ? <Link to="/signup">Créer un compte</Link>
-        </p>
+       <p className={styles.bottomText}>
+  {t("login.noAccount")} <Link to="/signup">{t("login.createAccount")}</Link>
+</p>
       </div>
 
       {/* RIGHT: image */}
       <div className={styles.right}>
         <div className={styles.rightContent}>
-          <h2>Explorez l’Afrique avec nous</h2>
-          <p>Découvrez des destinations extraordinaires et vivez des expériences inoubliables.</p>
+          <h2>{t("login.exploreAfricaTitle")}</h2>
+<p>{t("login.exploreAfricaText")}</p>
         </div>
       </div>
     </div>

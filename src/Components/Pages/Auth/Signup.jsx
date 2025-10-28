@@ -2,8 +2,10 @@ import React, { useState } from "react";
 import { FaUser, FaEnvelope, FaPhone, FaLock } from "react-icons/fa";
 import styles from "./Signup.module.css";
 import { FaFileWord } from "react-icons/fa6";
+import { useTranslation } from "react-i18next";
 
 const Signup = () => {
+  const { t } = useTranslation();
   const [form, setForm] = useState({
     firstName: "",
     lastName: "",
@@ -22,6 +24,7 @@ const Signup = () => {
   };
 
   const handleSubmit = (e) => {
+    
     e.preventDefault();
     // TODO: validation & envoi
     console.log("submit", form);
@@ -31,15 +34,15 @@ const Signup = () => {
     <div className={styles.container}>
       <div className={styles.left}>
         <div className={styles.leftContent}>
-          <h2>Commencez votre aventure</h2>
-          <p>Découvrez des offres uniques et réservez en quelques clics.</p>
+           <h2>{t("signup.heroTitle")}</h2>
+          <p>{t("signup.heroSubtitle")}</p>
         </div>
       </div>
 
       <div className={styles.right}>
         <h1 className={styles.logo}>Akwaba Africa</h1>
-        <h2>Créer un compte</h2>
-        <p>Inscrivez-vous pour commencer votre aventure</p>
+        <h2>{t("signup.title")}</h2>
+        <p>{t("signup.subtitle")}</p>
 
         <form className={styles.form} onSubmit={handleSubmit} noValidate>
           <div className={styles.row}>
@@ -50,7 +53,7 @@ const Signup = () => {
                 value={form.firstName}
                 onChange={handleChange}
                 type="text"
-                placeholder="Prénom"
+                 placeholder={t("signup.firstName")}
                 required
               />
             </div>
@@ -62,7 +65,7 @@ const Signup = () => {
                 value={form.lastName}
                 onChange={handleChange}
                 type="text"
-                placeholder="Nom"
+                placeholder={t("signup.lastName")}
                 required
               />
             </div>
@@ -75,7 +78,7 @@ const Signup = () => {
               value={form.email}
               onChange={handleChange}
               type="email"
-              placeholder="Adresse email"
+              placeholder={t("signup.email")}
               required
             />
           </div>
@@ -87,7 +90,7 @@ const Signup = () => {
               value={form.phone}
               onChange={handleChange}
               type="tel"
-              placeholder="Téléphone"
+              placeholder={t("signup.phone")}
             />
           </div>
 
@@ -98,7 +101,7 @@ const Signup = () => {
                 value={form.country}
                 onChange={handleChange}
                 type="country"
-                placeholder="Pays"
+                placeholder={t("signup.country")}
             />
           </div>
 
@@ -110,7 +113,7 @@ const Signup = () => {
                 value={form.password}
                 onChange={handleChange}
                 type="password"
-                placeholder="Mot de passe"
+                placeholder={t("signup.password")}
                 required
               />
             </div>
@@ -122,7 +125,7 @@ const Signup = () => {
                 value={form.confirm}
                 onChange={handleChange}
                 type="password"
-                placeholder="Confirmer le mot de passe"
+                placeholder={t("signup.confirmPassword")}
                 required
               />
             </div>
@@ -136,14 +139,14 @@ const Signup = () => {
               onChange={handleChange}
               required
             />
-            <span>J’accepte les conditions d’utilisation</span>
+            <span>{t("signup.acceptTerms")}</span>
           </label>
 
-          <button type="submit" className={styles.submitBtn}>Créer mon compte</button>
+          <button type="submit" className={styles.submitBtn}>{t("signup.submit")}</button>
         </form>
 
         <p className={styles.bottomText}>
-          Déjà un compte ? <a href="/login">Se connecter</a>
+          {t("signup.alreadyAccount")} ? <a href="/login">{t("signup.signIn")}</a>
         </p>
       </div>
     </div>

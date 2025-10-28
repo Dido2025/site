@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import styles from "./Profil.module.css";
 import { FaUser, FaLock, FaCogs } from "react-icons/fa";
+import { useTranslation } from "react-i18next";
 
 const Profil = () => {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState("infos");
   const [editMode, setEditMode] = useState(false);
 
@@ -19,10 +21,8 @@ const Profil = () => {
 
   return (
     <div className={styles.container}>
-      <h2 className={styles.title}>Mon Profil</h2>
-      <p className={styles.subtitle}>
-        Gérez vos informations personnelles et préférences
-      </p>
+      <h2 className={styles.title}>{t("profil.title")}</h2>
+      <p className={styles.subtitle}>{t("profil.subtitle")}</p>
 
       <div className={styles.profileContainer}>
         {/* Barre latérale */}
@@ -40,19 +40,19 @@ const Profil = () => {
               className={activeTab === "infos" ? styles.active : ""}
               onClick={() => setActiveTab("infos")}
             >
-              <FaUser /> Informations personnelles
+              <FaUser />{t("profil.personalInfo")}
             </li>
             <li
               className={activeTab === "securite" ? styles.active : ""}
               onClick={() => setActiveTab("securite")}
             >
-              <FaLock /> Sécurité
+              <FaLock /> {t("profil.security")}
             </li>
             <li
               className={activeTab === "preferences" ? styles.active : ""}
               onClick={() => setActiveTab("preferences")}
             >
-              <FaCogs /> Préférences
+              <FaCogs /> {t("profil.preferences")}
             </li>
           </ul>
         </div>
@@ -62,56 +62,56 @@ const Profil = () => {
           {activeTab === "infos" && (
             <div className={styles.section}>
               <div className={styles.header}>
-                <h3>Informations personnelles</h3>
+                <h3>{t("profil.personalInfo")}</h3>
                 <button
                   className={styles.btnEdit}
                   onClick={() => setEditMode(!editMode)}
                 >
-                  {editMode ? "Enregistrer" : "Modifier"}
+                  {editMode ? t("profil.save") : t("profil.edit")}
                 </button>
               </div>
 
               <form className={styles.form}>
                 <div className={styles.row}>
                   <div className={styles.field}>
-                    <label>Prénom</label>
+                    <label>{t("profil.firstname")}</label>
                     <input type="text" defaultValue={user.prenom} disabled={!editMode} />
                   </div>
                   <div className={styles.field}>
-                    <label>Nom</label>
+                    <label>{t("profil.lastname")}</label>
                     <input type="text" defaultValue={user.nom} disabled={!editMode} />
                   </div>
                 </div>
 
                 <div className={styles.row}>
                   <div className={styles.field}>
-                    <label>Email</label>
+                    <label>{t("profil.email")}</label>
                     <input type="email" defaultValue={user.email} disabled />
                   </div>
                   <div className={styles.field}>
-                    <label>Téléphone</label>
+                    <label>{t("profil.phone")}</label>
                     <input type="text" defaultValue={user.telephone} disabled={!editMode} />
                   </div>
                 </div>
 
                 <div className={styles.row}>
                   <div className={styles.field}>
-                    <label>Date de naissance</label>
+                    <label>{t("profil.birthdate")}</label>
                     <input type="text" defaultValue={user.dateNaissance} disabled={!editMode} />
                   </div>
                   <div className={styles.field}>
-                    <label>Nationalité</label>
+                    <label>{t("profil.nationality")}</label>
                     <input type="text" defaultValue={user.nationalite} disabled={!editMode} />
                   </div>
                 </div>
 
                 <div className={styles.field}>
-                  <label>Adresse</label>
+                  <label>{t("profil.address")}</label>
                   <input type="text" defaultValue={user.adresse} disabled={!editMode} />
                 </div>
 
                 <div className={styles.field}>
-                  <label>Contact d'urgence</label>
+                  <label>{t("profil.emergencyContact")}</label>
                   <input type="text" defaultValue={user.contactUrgence} disabled={!editMode} />
                 </div>
               </form>
@@ -120,15 +120,15 @@ const Profil = () => {
 
           {activeTab === "securite" && (
             <div className={styles.section}>
-              <h3>Sécurité</h3>
-              <p>Changer votre mot de passe et gérer vos paramètres de sécurité ici.</p>
+              <h3>{t("profil.security")}</h3>
+              <p>{t("profil.securityText")}</p>
             </div>
           )}
 
           {activeTab === "preferences" && (
             <div className={styles.section}>
-              <h3>Préférences</h3>
-              <p>Définissez vos préférences d'affichage et de notifications ici.</p>
+              <h3>{t("profil.preferences")}</h3>
+              <p>{t("profil.preferencesText")}</p>
             </div>
           )}
         </div>
