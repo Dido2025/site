@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import styles from "./FlightSearch.module.css";
 import { FaPlaneDeparture, FaFilter, FaWifi, FaUtensils } from "react-icons/fa";
+import { useTranslation } from "react-i18next";
 
 const FlightSearch = () => {
+  const { t } = useTranslation();
   // ------------------ Données simulées ------------------
   const allFlights = [
     { id: 1, company: "Air Côte d'Ivoire", rating: 4.2, depart: "08:30", arrive: "14:45", duration: "6h 15m", price: 450, type: "Direct", class: "Économique" },
@@ -38,16 +40,13 @@ const FlightSearch = () => {
       {/* === HERO === */}
       <header className={styles.hero}>
         <div className={styles.overlay}>
-          <h1>AKWABA AFRICA / RESERVATION DE VOL</h1>
-          <p>
-            Découvrez les merveilles naturelles, culturelles et historiques du
-            Togo, du Bénin et du Niger.
-          </p>
+          <h1>{t("heroTitle")}</h1>
+          <p>{t("heroText")}</p>
 
           <div className={styles.heroBtns}>
-            <button>Sites UNESCO</button>
-            <button>Parcs naturels</button>
-            <button>Plages & Détente</button>
+             <button>{t("unesco")}</button>
+            <button>{t("parks")}</button>
+            <button>{t("beaches")}</button>
           </div>
         </div>
       </header>
@@ -57,7 +56,7 @@ const FlightSearch = () => {
         {/* ==================== SIDEBAR ==================== */}
         <aside className={styles.sidebar}>
           <h2 className={styles.title}>
-            <FaPlaneDeparture className={styles.icon} /> Rechercher un vol
+            <FaPlaneDeparture className={styles.icon} /> {t("searchTitle")}
           </h2>
 
           {/* === Type de vol === */}
@@ -70,7 +69,7 @@ const FlightSearch = () => {
                 checked={tripType === "oneway"}
                 onChange={(e) => setTripType(e.target.value)}
               />
-              Aller simple
+              {t("oneWay")}
             </label>
             <label>
               <input
@@ -80,36 +79,36 @@ const FlightSearch = () => {
                 checked={tripType === "roundtrip"}
                 onChange={(e) => setTripType(e.target.value)}
               />
-              Aller-retour
+              {t("roundTrip")}
             </label>
           </div>
 
           {/* === Départ / Destination === */}
           <div className={styles.formGroup}>
-            <label>Départ</label>
+            <label>{t("depart")}</label>
             <input type="text" placeholder="Abidjan (ABJ)" />
           </div>
 
           <div className={styles.formGroup}>
-            <label>Destination</label>
+            <label>{t("destination")}</label>
             <input type="text" placeholder="Paris (CDG)" />
           </div>
 
           {/* === Dates === */}
           <div className={styles.row}>
             <div className={styles.formGroup}>
-              <label>Date départ</label>
+              <label>{t("departDate")}</label>
               <input type="date" />
             </div>
             <div className={styles.formGroup}>
-              <label>Date retour</label>
+              <label>{t("returnDate")}</label>
               <input type="date" disabled={tripType === "oneway"} />
             </div>
           </div>
 
           {/* === Classe de vol === */}
           <div className={styles.formGroup}>
-            <label>Classe</label>
+            <label>{t("class")}</label>
             <select
               value={travelClass}
               onChange={(e) => setTravelClass(e.target.value)}
@@ -124,7 +123,7 @@ const FlightSearch = () => {
           {/* === Passagers === */}
           <div className={styles.passengerGroup}>
             <div>
-              <label>Adultes</label>
+              <label>{t("adults")}</label>
               <select
                 value={adults}
                 onChange={(e) => setAdults(Number(e.target.value))}
@@ -137,7 +136,7 @@ const FlightSearch = () => {
               </select>
             </div>
             <div>
-              <label>Enfants</label>
+              <label>{t("children")}</label>
               <select
                 value={children}
                 onChange={(e) => setChildren(Number(e.target.value))}
@@ -150,7 +149,7 @@ const FlightSearch = () => {
               </select>
             </div>
             <div>
-              <label>Bébés</label>
+              <label>{t("babies")}</label>
               <select
                 value={babies}
                 onChange={(e) => setBabies(Number(e.target.value))}
@@ -164,51 +163,51 @@ const FlightSearch = () => {
             </div>
           </div>
 
-          <button className={styles.searchBtn}>Rechercher des vols</button>
+          <button className={styles.searchBtn}>{t("searchFlights")}</button>
 
           {/* === Filtres === */}
-          <div className={styles.filters}>
+           <div className={styles.filters}>
             <h3>
-              <FaFilter /> Filtres
+              <FaFilter /> {t("filters")}
             </h3>
             <label>
-              <input type="checkbox" /> Vol direct uniquement
+              <input type="checkbox" /> {t("direct")}
             </label>
             <label>
-              <input type="checkbox" /> Wi-Fi à bord
+              <input type="checkbox" /> {t("wifi")}
             </label>
             <label>
-              <input type="checkbox" /> Repas inclus
+              <input type="checkbox" /> {t("meal")}
             </label>
           </div>
 
           {/* === Destinations populaires === */}
-          <div className={styles.popular}>
-            <h3>Destinations populaires</h3>
+  <div className={styles.popular}>
+            <h3>{t("popular")}</h3>
             <ul>
               <li>
                 <a href="#">Paris</a>
-                <span>À partir de 450€</span>
+                <span>{t("from")} 450€</span>
               </li>
               <li>
                 <a href="#">Londres</a>
-                <span>À partir de 520€</span>
+                <span>{t("from")} 520€</span>
               </li>
               <li>
                 <a href="#">New York</a>
-                <span>À partir de 780€</span>
+                <span>{t("from")} 780€</span>
               </li>
               <li>
                 <a href="#">Casablanca</a>
-                <span>À partir de 280€</span>
+                <span>{t("from")} 280€</span>
               </li>
             </ul>
           </div>
         </aside>
 
         {/* ==================== RESULTATS ==================== */}
-        <section className={styles.results}>
-          <h2>Résultats de recherche</h2>
+       <section className={styles.results}>
+          <h2>{t("results")}</h2>
 
           {currentFlights.map((flight) => (
             <div key={flight.id} className={styles.flightCard}>
@@ -233,26 +232,24 @@ const FlightSearch = () => {
               </div>
               <div className={styles.price}>
                 <h3>{flight.price}€</h3>
-                <button>Réserver</button>
+                <button>{t("book")}</button>
               </div>
             </div>
           ))}
 
           {/* ==================== PAGINATION ==================== */}
-          <div className={styles.pagination}>
+         <div className={styles.pagination}>
             <button
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
             >
-              Précédent
+              {t("previous")}
             </button>
             {[...Array(totalPages)].map((_, index) => (
               <button
                 key={index}
                 onClick={() => handlePageChange(index + 1)}
-                className={
-                  currentPage === index + 1 ? styles.activePage : ""
-                }
+                className={currentPage === index + 1 ? styles.activePage : ""}
               >
                 {index + 1}
               </button>
@@ -261,7 +258,7 @@ const FlightSearch = () => {
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages}
             >
-              Suivant
+              {t("next")}
             </button>
           </div>
         </section>

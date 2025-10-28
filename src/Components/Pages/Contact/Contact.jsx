@@ -1,6 +1,7 @@
 import React from "react";
 import styles from "./Contact.module.css";
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
+import { useTranslation } from "react-i18next";
 
 const contacts = [
   {
@@ -41,56 +42,30 @@ const contacts = [
 ];
 
 const Contact = () => {
+  const { t } = useTranslation();
   return (
     <div className={styles.container}>
       {/* --- HERO --- */}
       <header className={styles.hero}>
         <div className={styles.overlay}>
-          <h1>Découvrez l’Afrique de l’Ouest</h1>
+          <h1>{t("contact.heroTitle")}</h1>
           <p>
-            Explorez les merveilles du Togo, Bénin, Niger, Burkina Faso et Côte d’Ivoire.
+             {t("contact.heroSubtitle")}
           </p>
           <div className={styles.heroBtns}>
-            <button>Sites UNESCO</button>
-            <button>Parcs Nationaux</button>
-            <button>Plages Paradisiaques</button>
+            <button>{t("contact.unescoSites")}</button>
+            <button>{t("contact.nationalParks")}</button>
+            <button>{t("contact.paradiseBeaches")}
+</button>
           </div>
         </div>
       </header>
 
       {/* --- CONTACTS --- */}
-      <h1 className={styles.title}>Nos Agences en Afrique de l’Ouest</h1>
-      <p className={styles.subtitle}>
-        Retrouvez-nous dans plusieurs pays pour une assistance rapide et personnalisée 🌍
-      </p>
+      <h1 className={styles.title}>{t("contact.agenciesTitle")}</h1>
+      <p className={styles.subtitle}>{t("contact.agenciesSubtitle")}</p>
 
-      <div className={styles.cards}>
-        {contacts.map((item, index) => (
-          <div key={index} className={styles.card}>
-            <h2>{item.country}</h2>
-
-            <div className={styles.infoRow}>
-              <div className={styles.textInfo}>
-                <p><FaMapMarkerAlt className={styles.icon} /> {item.city}</p>
-                <p><FaPhoneAlt className={styles.icon} /> {item.phone}</p>
-                <p><FaEnvelope className={styles.icon} /> {item.email}</p>
-              </div>
-
-              <div className={styles.map}>
-                <iframe
-                  title={item.country}
-                  src={item.map}
-                  width="100%"
-                  height="200"
-                  style={{ border: 0, borderRadius: "10px" }}
-                  allowFullScreen=""
-                  loading="lazy"
-                ></iframe>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+      <div className={styles.cards}> {contacts.map((item, index) => ( <div key={index} className={styles.card}> <h2>{item.country}</h2> <div className={styles.infoRow}> <div className={styles.textInfo}> <p><FaMapMarkerAlt className={styles.icon} /> {item.city}</p> <p><FaPhoneAlt className={styles.icon} /> {item.phone}</p> <p><FaEnvelope className={styles.icon} /> {item.email}</p> </div> <div className={styles.map}> <iframe title={item.country} src={item.map} width="100%" height="200" style={{ border: 0, borderRadius: "10px" }} allowFullScreen="" loading="lazy" ></iframe> </div> </div> </div> ))} </div>
     </div>
   );
 };

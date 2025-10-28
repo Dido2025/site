@@ -239,12 +239,9 @@ useEffect(() => {
 
 
   <div className={styles.right} data-aos="fade-left">
-    <h2>Nos Destinations Incontournables</h2>
+    <h2>{t("destinationTitle")}</h2>
     <p>
-      Découvrez nos plus belles destinations à travers le monde. 
-      Que vous soyez amateur de plages exotiques, d’aventures en montagne, 
-      de cultures urbaines ou d’explorations dans le désert, 
-      nous avons le voyage parfait pour vous.
+      {t("destinationText")}
     </p>
 
     {/* === CARROUSEL TEXTUEL === */}

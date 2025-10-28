@@ -20,6 +20,7 @@ import hotel7 from "../../../Assets/hotel7.jpg";
 import hotel8 from "../../../Assets/hotel8.jpg";
 import hotel9 from "../../../Assets/hotel9.jpg";
 import hotel10 from "../../../Assets/hotel10.jpg";
+import { useTranslation } from "react-i18next";
 
 // === DONNÉES DES HÉBERGEMENTS ===
 const accomodationsData = [
@@ -166,6 +167,7 @@ const accomodationsData = [
 ];
 
 const Accomodation = () => {
+  const { t } = useTranslation();
   const [prixMax, setPrixMax] = useState(500);
   const hebergementsFiltres = accomodationsData.filter((h) => h.prix <= prixMax);
 
@@ -174,14 +176,12 @@ const Accomodation = () => {
       {/* === HERO HEADER === */}
       <header className={styles.hero}>
         <div className={styles.overlay}>
-          <h1>Découvrez l’Afrique de l’Ouest</h1>
-          <p>
-            Explorez les merveilles du Togo, Bénin, Niger, Burkina Faso et Côte d’Ivoire.
-          </p>
+          <h1>{t("accommodationTitle")}</h1>
+          <p>{t("accommodationSubtitle")}</p>
           <div className={styles.heroBtns}>
-            <button>Sites UNESCO</button>
-            <button>Parcs Nationaux</button>
-            <button>Plages Paradisiaques</button>
+            <button>{t("unescoSites")}</button>
+            <button>{t("nationalParks")}</button>
+            <button>{t("paradiseBeaches")}</button>
           </div>
         </div>
       </header>
@@ -189,44 +189,44 @@ const Accomodation = () => {
       {/* === CONTENU PRINCIPAL === */}
       <div className={styles.container}>
         {/* --- SIDEBAR --- */}
-        <aside className={styles.sidebar}>
+       <aside className={styles.sidebar}>
           <div className={styles.searchBox}>
-            <h3>Rechercher</h3>
+            <h3>{t("searchTitle")}</h3>
 
-            <label>Destination</label>
+            <label>{t("destination")}</label>
             <input type="text" defaultValue="Abidjan, Côte d'Ivoire" />
 
-            <label>Arrivée</label>
+            <label>{t("arrival")}</label>
             <input type="date" />
 
-            <label>Départ</label>
+            <label>{t("departure")}</label>
             <input type="date" />
 
-            <label>Voyageurs</label>
+            <label>{t("travelers")}</label>
             <select defaultValue="2 Voyageurs">
-              <option>1 Voyageur</option>
-              <option>2 Voyageurs</option>
-              <option>3 Voyageurs</option>
-              <option>4 Voyageurs</option>
+              <option>{t("oneTraveler")}</option>
+              <option>{t("twoTravelers")}</option>
+              <option>{t("threeTravelers")}</option>
+              <option>{t("fourTravelers")}</option>
             </select>
 
-            <button className={styles.searchBtn}>Rechercher</button>
+            <button className={styles.searchBtn}>{t("searchBtn")}</button>
           </div>
 
           <div className={styles.types}>
-            <h3>Types d'hébergement</h3>
+            <h3>{t("accommodationTypes")}</h3>
             <ul>
-              <li>Hôtels <span>150</span></li>
-              <li>Villas <span>45</span></li>
-              <li>Maisons <span>78</span></li>
-              <li>Resorts <span>23</span></li>
-              <li>Maisons d'hôtes <span>67</span></li>
+              <li>{t("hotels")} <span>150</span></li>
+              <li>{t("villas")} <span>45</span></li>
+              <li>{t("houses")} <span>78</span></li>
+              <li>{t("resorts")} <span>23</span></li>
+              <li>{t("guestHouses")} <span>67</span></li>
             </ul>
           </div>
 
           <div className={styles.filters}>
-            <h3>Filtres</h3>
-            <label>Prix par nuit (€)</label>
+            <h3>{t("filters")}</h3>
+            <label>{t("pricePerNight")}</label>
             <input
               type="range"
               min="0"
@@ -239,7 +239,7 @@ const Accomodation = () => {
               <span>500€</span>
             </div>
 
-            <h4>Équipements</h4>
+            <h4>{t("amenities")}</h4>
             <div className={styles.options}>
               <label><input type="checkbox" /> Wi-Fi</label>
               <label><input type="checkbox" /> Parking</label>
@@ -252,8 +252,8 @@ const Accomodation = () => {
         </aside>
 
         {/* --- LISTE DES HÉBERGEMENTS --- */}
-        <main className={styles.list}>
-          <h2>{hebergementsFiltres.length} hébergements trouvés</h2>
+          <main className={styles.list}>
+          <h2>{hebergementsFiltres.length} {t("foundAccommodations")}</h2>
           <div className={styles.grid}>
             {hebergementsFiltres.map((h) => (
               <div key={h.id} className={styles.card}>
@@ -268,7 +268,7 @@ const Accomodation = () => {
                 <p className={styles.distance}>{h.distance}</p>
 
                 <div className={styles.stars}>
-                  {"⭐".repeat(h.etoiles)} <span>{h.avis} avis</span>
+                  {"⭐".repeat(h.etoiles)} <span>{h.avis} {t("reviews")}</span>
                 </div>
 
                 <div className={styles.optionsList}>
@@ -282,10 +282,10 @@ const Accomodation = () => {
                 <div className={styles.prix}>
                   <span className={styles.ancienPrix}>{h.ancienPrix}€</span>
                   <span className={styles.nouveauPrix}>{h.prix}€</span>
-                  <span className={styles.unit}>par nuit</span>
+                  <span className={styles.unit}>{t("perNight")}</span>
                 </div>
 
-                <button className={styles.btn}>Réserver</button>
+                <button className={styles.btn}>{t("bookBtn")}</button>
               </div>
             ))}
           </div>

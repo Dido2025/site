@@ -202,7 +202,7 @@ const Navbar = () => {
               isActive ? `${styles.link} ${styles.active}` : styles.link
             }
           >
-            <FaEnvelope className={styles.icon} /> {t("contact")}
+            <FaEnvelope className={styles.icon} /> {t("contactUs")}
           </NavLink>
 
           {/* Menu utilisateur */}

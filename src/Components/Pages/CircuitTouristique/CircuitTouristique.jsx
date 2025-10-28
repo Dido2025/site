@@ -3,8 +3,10 @@ import styles from "./CircuitTouristique.module.css";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { FaMapMarkerAlt, FaStar, FaPhoneAlt, FaClipboardList } from "react-icons/fa";
+import { useTranslation } from "react-i18next";
 
 const circuits = [
+
   {
     id: 1,
     titre: "Grand Tour de l'Afrique de l'Ouest",
@@ -116,6 +118,7 @@ const circuits = [
 ];
 
 const CircuitTouristique = () => {
+  const { t } = useTranslation();
   useEffect(() => {
     AOS.init({ duration: 800 });
   }, []);
@@ -125,79 +128,29 @@ const CircuitTouristique = () => {
       {/* ===== HERO SECTION ===== */}
       <header className={styles.hero}>
         <div className={styles.overlay}>
-          <h1>Découvrez l’Afrique de l’Ouest</h1>
+          <h1>{t("circuits.heroTitle")}</h1>
           <p>
-            Explorez les merveilles du Togo, Bénin, Niger, Burkina Faso et Côte
-            d’Ivoire.
+            {t("circuits.heroSubtitle")}
           </p>
           <div className={styles.heroBtns}>
-            <button>Sites UNESCO</button>
-            <button>Parcs Nationaux</button>
-            <button>Plages Paradisiaques</button>
+            <button>{t("circuits.unescoSites")}</button>
+            <button>{t("circuits.nationalParks")}</button>
+            <button>{t("circuits.beaches")}</button>
           </div>
         </div>
       </header>
 
       {/* ===== STATISTIQUES ===== */}
-      <h2 className={styles.title}>Trouvez Votre Circuit Idéal</h2>
-
-      <div className={styles.stats}>
-        <div><h3>15+</h3><p>Circuits Disponibles</p></div>
-        <div><h3>500+</h3><p>Voyageurs Satisfaits</p></div>
-        <div><h3>4.8</h3><p>Note Moyenne</p></div>
-        <div><h3>24/7</h3><p>Support Client</p></div>
-      </div>
+      <h2 className={styles.title}>{t("circuits.findCircuit")}</h2> <div className={styles.stats}> <div> <h3>15+</h3> <p>{t("circuits.available")}</p> </div> <div> <h3>500+</h3> <p>{t("circuits.satisfied")}</p> </div> <div> <h3>4.8</h3> <p>{t("circuits.averageRating")}</p> </div> <div> <h3>24/7</h3> <p>{t("circuits.support")}</p> </div> </div>
 
       {/* ===== CARTES ===== */}
-      <h3 className={styles.subtitle}>{circuits.length} circuits disponibles</h3>
-      <div className={styles.grid}>
-        {circuits.map((circuit) => (
-          <div key={circuit.id} className={styles.card} data-aos="fade-up">
-            <img src={circuit.image} alt={circuit.titre} />
-            <div className={styles.info}>
-              <h4>{circuit.titre}</h4>
-              <p className={styles.country}><FaMapMarkerAlt /> {circuit.pays}</p>
-              <div className={styles.rating}>
-                <FaStar className={styles.star} /> {circuit.note} ({circuit.avis} avis)
-                <span className={styles.level}>{circuit.niveau}</span>
-              </div>
-              <ul>
-                {circuit.points.map((pt, i) => (
-                  <li key={i}>• {pt}</li>
-                ))}
-              </ul>
-              <div className={styles.footer}>
-                <span className={styles.price}>{circuit.prix} FCFA</span>
-                <span className={styles.duration}><FaClipboardList /> {circuit.duree}</span>
-              </div>
-              <div className={styles.btns}>
-                <button className={styles.details}>Détails</button>
-                <button className={styles.reserve}>Réserver</button>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+      <h3 className={styles.subtitle}> {circuits.length} {t("circuits.availableCircuits")} </h3> <div className={styles.grid}> {circuits.map((circuit) => ( <div key={circuit.id} className={styles.card} data-aos="fade-up"> <img src={circuit.image} alt={circuit.titre} /> <div className={styles.info}> <h4>{circuit.titre}</h4> <p className={styles.country}> <FaMapMarkerAlt /> {circuit.pays} </p> <div className={styles.rating}> <FaStar className={styles.star} /> {circuit.note} ({circuit.avis} {t("circuits.reviews")}) <span className={styles.level}>{circuit.niveau}</span> </div> <ul> {circuit.points.map((pt, i) => ( <li key={i}>• {pt}</li> ))} </ul> <div className={styles.footer}> <span className={styles.price}>{circuit.prix} FCFA</span> <span className={styles.duration}> <FaClipboardList /> {circuit.duree} </span> </div> <div className={styles.btns}> <button className={styles.details}>{t("circuits.details")}</button> <button className={styles.reserve}>{t("circuits.book")}</button> </div> </div> </div> ))} </div>
 
       {/* ===== POURQUOI NOUS CHOISIR ===== */}
-      <section className={styles.why}>
-        <h3>Pourquoi Choisir Nos Circuits ?</h3>
-        <div className={styles.whyGrid}>
-          <div><h4>Guides Experts</h4><p>Guides locaux expérimentés et passionnés pour une expérience authentique.</p></div>
-          <div><h4>Sécurité Garantie</h4><p>Assurance voyage incluse et protocoles stricts.</p></div>
-          <div><h4>Support 24/7</h4><p>Assistance disponible à tout moment pendant votre voyage.</p></div>
-        </div>
-      </section>
+      <section className={styles.why}> <h3>{t("circuits.whyChooseUs")}</h3> <div className={styles.whyGrid}> <div> <h4>{t("circuits.expertGuides")}</h4> <p>{t("circuits.expertGuidesText")}</p> </div> <div> <h4>{t("circuits.safetyTitle")}</h4> <p>{t("circuits.safetyText")}</p> </div> <div> <h4>{t("circuits.supportTitle")}</h4> <p>{t("circuits.supportText")}</p> </div> </div> </section>
 
       {/* ===== CTA ===== */}
-      <section className={styles.cta}>
-        <h3>Prêt pour l'Aventure ?</h3>
-        <p>Contactez-nous pour personnaliser votre circuit ou obtenir plus d'informations</p>
-        <div className={styles.ctaButtons}>
-          <button className={styles.call}><FaPhoneAlt /> Nous Appeler</button>
-          <button className={styles.quote}>Demander un Devis</button>
-        </div>
-      </section>
+      <section className={styles.cta}> <h3>{t("circuits.readyForAdventure")}</h3> <p>{t("circuits.contactText")}</p> <div className={styles.ctaButtons}> <button className={styles.call}> <FaPhoneAlt /> {t("circuits.callUs")} </button> <button className={styles.quote}>{t("circuits.getQuote")}</button> </div> </section>
     </div>
   );
 };

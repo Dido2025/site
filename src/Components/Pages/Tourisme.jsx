@@ -10,8 +10,10 @@ import img6 from '../../Assets/tourisme5.jpg'
 import img7 from '../../Assets/tourisme6.jpg'
 import img8 from '../../Assets/tourisme7.jpg'
 import img9 from '../../Assets/tourisme4.jpg'
+import { useTranslation } from "react-i18next";
 
 const Tourisme = () => {
+  const { t } = useTranslation();
   const attractions = [
     {
       id: 1,
@@ -137,73 +139,22 @@ const Tourisme = () => {
       {/* === HERO === */}
       <header className={styles.hero}>
         <div className={styles.overlay}>
-          <h1>Explorez l’Afrique de l’Ouest</h1>
-          <p>Découvrez les merveilles naturelles, culturelles et historiques du Togo, du Bénin et du Niger.</p>
+         <h1>{t("heroTitle")}</h1>
+          <p>{t("heroSubtitle")}</p>
 
           <div className={styles.heroBtns}>
-            <button>Sites UNESCO</button>
-            <button>Parcs naturels</button>
-            <button>Plages & Détente</button>
+            <button>{t("unescoSites")}</button>
+            <button>{t("nationalParks")}</button>
+            <button>{t("beachesRelax")}</button>
           </div>
         </div>
       </header>
 
       {/* === ATTRACTIONS === */}
-      <section className={styles.attractions}>
-        <h2>Les destinations à ne pas manquer</h2>
-        <div className={styles.cards}>
-          {attractions.map((item) => (
-            <div key={item.id} className={styles.card}>
-              <img src={item.image} alt={item.titre} />
-              <div className={styles.cardContent}>
-                <div className={styles.priceBadge}>{item.prix}</div>
-                <div className={styles.rating}>
-                  <FaStar color="gold" /> {item.rating} ({item.votes})
-                </div>
-                <h3>{item.titre}</h3>
-                <p className={styles.location}>
-                  <FaMapMarkerAlt /> {item.lieu}
-                </p>
-                <p>{item.description}</p>
-                <p className={styles.details}>
-                  <FaClock /> {item.duree} | {item.periode}
-                </p>
-                <div className={styles.tags}>
-                  {item.tags.map((tag, i) => (
-                    <span key={i}>{tag}</span>
-                  ))}
-                </div>
-                <div className={styles.btnGroup}>
-                  <button>Détails</button>
-                  <button className={styles.locate}>Localiser</button>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <section className={styles.attractions}> <h2>{t("mustSeeDestinations")}</h2> <div className={styles.cards}> {attractions.map((item) => ( <div key={item.id} className={styles.card}> <img src={item.image} alt={item.titre} /> <div className={styles.cardContent}> <div className={styles.priceBadge}>{item.prix}</div> <div className={styles.rating}> <FaStar color="gold" /> {item.rating} ({item.votes}) </div> <h3>{item.titre}</h3> <p className={styles.location}> <FaMapMarkerAlt /> {item.lieu} </p> <p>{item.description}</p> <p className={styles.details}> <FaClock /> {item.duree} | {item.periode} </p> <div className={styles.tags}> {item.tags.map((tag, i) => ( <span key={i}>{tag}</span> ))} </div> <div className={styles.btnGroup}> <button>{t("detailsBtn")}</button> <button className={styles.locate}>{t("locateBtn")}</button> </div> </div> </div> ))} </div> </section>
 
       {/* === CONSEILS === */}
-      <section className={styles.tips}>
-        <h2>Conseils aux voyageurs</h2>
-        <div className={styles.tipCards}>
-          <div className={styles.tip}>
-            <FaShieldAlt size={28} color="#009688" />
-            <h3>Santé & Sécurité</h3>
-            <p>Prévoyez une trousse médicale et suivez les recommandations locales pour un séjour serein.</p>
-          </div>
-          <div className={styles.tip}>
-            <FaSun size={28} color="#ff9800" />
-            <h3>Climat</h3>
-            <p>Le climat est tropical : privilégiez des vêtements légers et protégez-vous du soleil.</p>
-          </div>
-          <div className={styles.tip}>
-            <FaDollarSign size={28} color="#4caf50" />
-            <h3>Monnaie</h3>
-            <p>La monnaie locale est le franc CFA. Les cartes bancaires sont rarement acceptées en zone rurale.</p>
-          </div>
-        </div>
-      </section>
+      <section className={styles.tips}> <h2>{t("travelTips")}</h2> <div className={styles.tipCards}> <div className={styles.tip}> <FaShieldAlt size={28} color="#009688" /> <h3>{t("healthSafetyTitle")}</h3> <p>{t("healthSafetyText")}</p> </div> <div className={styles.tip}> <FaSun size={28} color="#ff9800" /> <h3>{t("climateTitle")}</h3> <p>{t("climateText")}</p> </div> <div className={styles.tip}> <FaDollarSign size={28} color="#4caf50" /> <h3>{t("currencyTitle")}</h3> <p>{t("currencyText")}</p> </div> </div> </section>
     </div>
   );
 };

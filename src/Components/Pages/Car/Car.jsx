@@ -15,6 +15,7 @@ import mini from "../../../Assets/car10.jpg";
 import locationIcon from "../../../Assets/car11.jpg";
 import gasIcon from "../../../Assets/car12.jpg";
 import seatIcon from "../../../Assets/car13.jpg";
+import { useTranslation } from "react-i18next";
 
 const carsData = [
   { id: 1, type: "SUV", marque: "Toyota RAV4", image: suv, lieu: "Abidjan, Côte d’Ivoire", carburant: "Essence", sieges: 5, prix: 65, ancienPrix: 80, reduction: "-19%" },
@@ -30,64 +31,64 @@ const carsData = [
 ];
 
 const Car = () => {
+  const { t } = useTranslation();
   const [prixMax, setPrixMax] = useState(400);
   const voituresFiltrees = carsData.filter((v) => v.prix <= prixMax);
 
   return (
     <div className={styles.page}>
       {/* === HERO HEADER === */}
-      <header className={styles.hero}>
+    <header className={styles.hero}>
         <div className={styles.overlay}>
-          <h1>Louez votre voiture en Afrique de l’Ouest</h1>
-          <p>Voyagez librement à travers le Togo, le Bénin, la Côte d’Ivoire et plus encore.</p>
+          <h1>{t("carTitle")}</h1>
+          <p>{t("carSubtitle")}</p>
           <div className={styles.heroBtns}>
-            <button>Voitures de luxe</button>
-            <button>4x4 et SUV</button>
-            <button>Économiques</button>
+            <button>{t("luxuryCars")}</button>
+            <button>{t("suvCars")}</button>
+            <button>{t("economyCars")}</button>
           </div>
         </div>
       </header>
-
       {/* === CONTENU PRINCIPAL === */}
       <div className={styles.container}>
         {/* --- SIDEBAR --- */}
         <aside className={styles.sidebar}>
           <div className={styles.searchBox}>
-            <h3>Rechercher</h3>
+            <h3>{t("searchTitle")}</h3>
 
-            <label>Lieu de retrait</label>
+            <label>{t("pickupLocation")}</label>
             <input type="text" defaultValue="Abidjan, Côte d’Ivoire" />
 
-            <label>Date de départ</label>
+            <label>{t("startDate")}</label>
             <input type="date" />
 
-            <label>Date de retour</label>
+            <label>{t("endDate")}</label>
             <input type="date" />
 
-            <label>Conducteurs</label>
+            <label>{t("drivers")}</label>
             <select defaultValue="2 conducteurs">
-              <option>1 conducteur</option>
-              <option>2 conducteurs</option>
-              <option>3 conducteurs</option>
+              <option>{t("oneDriver")}</option>
+              <option>{t("twoDrivers")}</option>
+              <option>{t("threeDrivers")}</option>
             </select>
 
-            <button className={styles.searchBtn}>Rechercher</button>
+            <button className={styles.searchBtn}>{t("searchBtn")}</button>
           </div>
 
           <div className={styles.types}>
-            <h3>Types de véhicules</h3>
+            <h3>{t("vehicleTypes")}</h3>
             <ul>
               <li>SUV <span>25</span></li>
-              <li>Berlines <span>40</span></li>
-              <li>Citadines <span>33</span></li>
+              <li>{t("sedans")} <span>40</span></li>
+              <li>{t("cityCars")} <span>33</span></li>
               <li>4x4 <span>15</span></li>
-              <li>Utilitaires <span>12</span></li>
+              <li>{t("utility")} <span>12</span></li>
             </ul>
           </div>
 
           <div className={styles.filters}>
-            <h3>Filtres</h3>
-            <label>Prix par jour (€)</label>
+            <h3>{t("filters")}</h3>
+            <label>{t("pricePerDay")}</label>
             <input
               type="range"
               min="0"
@@ -103,8 +104,8 @@ const Car = () => {
         </aside>
 
         {/* --- LISTE DES VOITURES --- */}
-        <main className={styles.list}>
-          <h2>{voituresFiltrees.length} voitures disponibles</h2>
+<main className={styles.list}>
+          <h2>{voituresFiltrees.length} {t("carsAvailable")}</h2>
           <div className={styles.grid}>
             {voituresFiltrees.map((v) => (
               <div key={v.id} className={styles.card}>
@@ -126,17 +127,17 @@ const Car = () => {
                     <img src={gasIcon} alt="carburant" className={styles.iconSmall} /> {v.carburant}
                   </span>
                   <span>
-                    <img src={seatIcon} alt="sièges" className={styles.iconSmall} /> {v.sieges} sièges
+                    <img src={seatIcon} alt="sièges" className={styles.iconSmall} /> {v.sieges} {t("seats")}
                   </span>
                 </div>
 
                 <div className={styles.prix}>
                   <span className={styles.ancienPrix}>{v.ancienPrix}€</span>
                   <span className={styles.nouveauPrix}>{v.prix}€</span>
-                  <span className={styles.unit}>/ jour</span>
+                  <span className={styles.unit}>/ {t("perDay")}</span>
                 </div>
 
-                <button className={styles.btn}>Louer maintenant</button>
+                <button className={styles.btn}>{t("rentNow")}</button>
               </div>
             ))}
           </div>
