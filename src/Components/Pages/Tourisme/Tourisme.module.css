@@ -6,7 +6,7 @@
 
 /* === HERO === */
 .hero {
-  background: url("../../Assets/tourism.jpg")
+  background: url("../../../Assets/tourism.jpg")
     center/cover no-repeat;
   height: 80vh;
   display: flex;

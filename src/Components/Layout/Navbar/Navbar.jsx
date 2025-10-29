@@ -10,11 +10,12 @@ import {
   FaRoute,
   FaEnvelope,
   FaUserCircle,
+  FaBars,
+  FaTimes,
 } from "react-icons/fa";
 import styles from "./Navbar.module.css";
 import logo from "../../../Assets/logo.png";
 
-// Liste des langues disponibles
 const languages = [
   { code: "fr", name: "Français" },
   { code: "en", name: "English" },
@@ -22,7 +23,6 @@ const languages = [
   { code: "zh", name: "中文" },
 ];
 
-// Liste des pays
 const countries = [
   { code: "tg", name: "Togo", flag: "https://flagcdn.com/w40/tg.png" },
   { code: "bj", name: "Bénin", flag: "https://flagcdn.com/w40/bj.png" },
@@ -37,29 +37,24 @@ const Navbar = () => {
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState(countries[0]);
   const [showCountryDropdown, setShowCountryDropdown] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-   // fermer dropdowns si clic en dehors (optionnel mais recommandé)
+  // Fermer dropdowns et menu mobile si clic en dehors
   useEffect(() => {
-    const onDocClick = (e) => {
-      // si le clic n'est pas dans un dropdown, fermer
-      if (!e.target.closest?.(".countrySelector") && showCountryDropdown) {
+    const handleClickOutside = (e) => {
+      if (!e.target.closest(`.${styles.countrySelector}`))
         setShowCountryDropdown(false);
-      }
-      if (!e.target.closest?.(".languageSelector") && showLangDropdown) {
+      if (!e.target.closest(`.${styles.languageSelector}`))
         setShowLangDropdown(false);
-      }
     };
-    document.addEventListener("click", onDocClick);
-    return () => document.removeEventListener("click", onDocClick);
-  }, [showCountryDropdown, showLangDropdown]);
+    document.addEventListener("click", handleClickOutside);
+    return () => document.removeEventListener("click", handleClickOutside);
+  }, []);
 
-   // appelé quand l'utilisateur choisit un pays : sélection + fermeture du menu
   const handleCountrySelect = (country) => {
     setSelectedCountry(country);
-    setShowCountryDropdown(false); // <- fermeture immédiate
-    // TODO: actions additionnelles (stockage, requête, etc.)
+    setShowCountryDropdown(false);
   };
-
 
   const initialLang = (i18n.language || "fr").split?.("-")?.[0] || "fr";
   const [currentLang, setCurrentLang] = useState(initialLang);
@@ -70,17 +65,19 @@ const Navbar = () => {
     setShowLangDropdown(false);
   };
 
+  const toggleMenu = () => setMenuOpen((prev) => !prev);
+
   return (
     <header className={styles.navbarContainer}>
       {/* ====== BARRE D’ALERTE ====== */}
       <div className={styles.alertBar}>
         <p className={styles.alertText}>
-          Akwaba Africa est actuellement en construction. Merci de
-          votre patience ! (+228) 70738319 / (+229) 0165238921/ akwabaafrica2025@gmail.com / contact@akwaba-africa.com
+          Akwaba Africa est actuellement en construction. Merci de votre
+          patience ! (+228) 70738319 / akwabaafrica2025@gmail.com
         </p>
       </div>
 
-      {/* ====== TOP BAR (logo + pays + langue + user) ====== */}
+      {/* ====== TOP BAR ====== */}
       <div className={styles.topBar}>
         <div className={styles.logoContainer}>
           <img src={logo} alt="Logo" className={styles.logo} />
@@ -90,44 +87,57 @@ const Navbar = () => {
           </h1>
         </div>
 
+        {/* Burger menu button visible sur mobile */}
+        <button
+          className={styles.menuToggle}
+          onClick={toggleMenu}
+          aria-label="Ouvrir le menu"
+        >
+          {menuOpen ? <FaTimes /> : <FaBars />}
+        </button>
+
         <div className={styles.rightControls}>
           <div className={styles.countrySelector}>
-      <button
-        className={styles.countryButton}
-        onClick={() => setShowCountryDropdown((s) => !s)}
-        aria-expanded={showCountryDropdown}
-        aria-haspopup="true"
-      >
-        <img src={selectedCountry.flag} alt={selectedCountry.name} className={styles.countryFlag} />
-        <span>{selectedCountry.name}</span>
-      </button>
-
-      {showCountryDropdown && (
-        <div className={styles.countryDropdown} role="menu">
-          {countries.map((c) => (
             <button
-              key={c.code}
-              className={styles.countryOption}
-              onClick={() => handleCountrySelect(c)} // <- ferme le menu
-              role="menuitem"
+              className={styles.countryButton}
+              onClick={() => setShowCountryDropdown((s) => !s)}
             >
-              <img src={c.flag} alt={c.name} className={styles.countryFlag} />
-              <span>{c.name}</span>
+              <img
+                src={selectedCountry.flag}
+                alt={selectedCountry.name}
+                className={styles.countryFlag}
+              />
+              <span>{selectedCountry.name}</span>
             </button>
-          ))}
-        </div>
-      )}
-    </div>
+
+            {showCountryDropdown && (
+              <div className={styles.countryDropdown}>
+                {countries.map((c) => (
+                  <button
+                    key={c.code}
+                    className={styles.countryOption}
+                    onClick={() => handleCountrySelect(c)}
+                  >
+                    <img
+                      src={c.flag}
+                      alt={c.name}
+                      className={styles.countryFlag}
+                    />
+                    <span>{c.name}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
-          {/* Sélecteur de langue */}
           <div className={styles.languageSelector}>
             <button
               type="button"
               className={styles.langButton}
               onClick={() => setShowLangDropdown((s) => !s)}
             >
-              {languages.find((l) => l.code === currentLang)?.name || "Français"}
+              {languages.find((l) => l.code === currentLang)?.name ||
+                "Français"}
             </button>
 
             {showLangDropdown && (
@@ -137,7 +147,6 @@ const Navbar = () => {
                   .map((lang) => (
                     <button
                       key={lang.code}
-                      type="button"
                       className={styles.langDropdownButton}
                       onClick={() => handleLanguageChange(lang.code)}
                     >
@@ -147,76 +156,38 @@ const Navbar = () => {
               </div>
             )}
           </div>
+        </div>
       </div>
 
       {/* ====== NAVIGATION ====== */}
-      <nav className={styles.navbar}>
+      <nav
+        className={`${styles.navbar} ${
+          menuOpen ? styles.navbarOpen : styles.navbarClosed
+        }`}
+      >
         <div className={styles.navLinks}>
-          <NavLink
-            to="/"
-            end
-            className={({ isActive }) =>
-              isActive ? `${styles.link} ${styles.active}` : styles.link
-            }
-          >
-            <FaHome className={styles.icon} /> {t("home")}
-          </NavLink>
+          {[
+            { to: "/", label: t("home"), icon: <FaHome /> },
+            { to: "/flight-search", label: t("flight"), icon: <FaPlane /> },
+            { to: "/accomodation", label: t("accommodation"), icon: <FaHotel /> },
+            { to: "/car", label: t("car"), icon: <FaCar /> },
+            { to: "/tourisme", label: t("tourism"), icon: <FaGlobeAfrica /> },
+            { to: "/circuit", label: t("circuit"), icon: <FaRoute /> },
+            { to: "/contact", label: t("contactUs"), icon: <FaEnvelope /> },
+          ].map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end
+              className={({ isActive }) =>
+                isActive ? `${styles.link} ${styles.active}` : styles.link
+              }
+              onClick={() => setMenuOpen(false)} // ferme menu mobile au clic
+            >
+              {item.icon} {item.label}
+            </NavLink>
+          ))}
 
-          <NavLink
-            to="/flight-search"
-            className={({ isActive }) =>
-              isActive ? `${styles.link} ${styles.active}` : styles.link
-            }
-          >
-            <FaPlane className={styles.icon} /> {t("flight")}
-          </NavLink>
-
-          <NavLink
-            to="/accomodation"
-            className={({ isActive }) =>
-              isActive ? `${styles.link} ${styles.active}` : styles.link
-            }
-          >
-            <FaHotel className={styles.icon} /> {t("accommodation")}
-          </NavLink>
-
-          <NavLink
-            to="/car"
-            className={({ isActive }) =>
-              isActive ? `${styles.link} ${styles.active}` : styles.link
-            }
-          >
-            <FaCar className={styles.icon} /> {t("car")}
-          </NavLink>
-
-          <NavLink
-            to="/tourisme"
-            className={({ isActive }) =>
-              isActive ? `${styles.link} ${styles.active}` : styles.link
-            }
-          >
-            <FaGlobeAfrica className={styles.icon} /> {t("tourism")}
-          </NavLink>
-
-          <NavLink
-            to="/circuit"
-            className={({ isActive }) =>
-              isActive ? `${styles.link} ${styles.active}` : styles.link
-            }
-          >
-            <FaRoute className={styles.icon} /> {t("circuit")}
-          </NavLink>
-
-          <NavLink
-            to="/contact"
-            className={({ isActive }) =>
-              isActive ? `${styles.link} ${styles.active}` : styles.link
-            }
-          >
-            <FaEnvelope className={styles.icon} /> {t("contactUs")}
-          </NavLink>
-
-          {/* Menu utilisateur */}
           <div className={styles.userMenu}>
             <FaUserCircle
               className={styles.userIcon}

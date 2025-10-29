@@ -1,60 +1,54 @@
 .discoverSection {
   text-align: center;
   padding: 60px 20px;
-
-  /* === IMAGE DE FOND FIXE === */
-  background-image: url("../../../Assets/image-24.jpg"); /* ou ton import en inline style (voir plus bas) */
   background-repeat: no-repeat;
-  background-size: contain; /* ou cover selon ton effet souhaité */
+  background-size: cover;
   background-position: center;
-  background-attachment: fixed; /* ✅ rend le fond fixe pendant le défilement */
-  opacity: 0.8;
-  
-  /* Couleur de fond pour contraste */
+  background-attachment: fixed;
   background-color: #f8faff;
   position: relative;
   z-index: 1;
-  
 }
 
-
 .title {
-  font-size: 2rem;
-  font-weight: 600;
+  font-size: 2.2rem;
+  font-weight: 700;
   color: #000;
   margin-bottom: 50px;
 }
 
 .highlight {
   color: #002b9b;
-  font-weight: 800;
 }
 
 .cardContainer {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 35px;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 40px;
+  align-items: stretch;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
 .card {
-  width: 220px;
   background: #fff;
   border-radius: 16px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   overflow: hidden;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   cursor: pointer;
 }
 
 .card:hover {
-  transform: translateY(0px);
+  transform: translateY(-5px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 }
 
 .cardImage {
   width: 100%;
-  height: 140px;
+  height: 160px;
   object-fit: cover;
 }
 
@@ -66,26 +60,34 @@
   margin: 0;
 }
 
-/* === RESPONSIVE === */
+/* === RESPONSIVE DESIGN === */
 
-/* 💻 Tablettes larges / petits desktops (≤ 1024px) */
+/* 💻 Tablettes larges (≤ 1024px) */
 @media (max-width: 1024px) {
+  .title {
+    font-size: 1.9rem;
+  }
+
+  .cardImage {
+    height: 150px;
+  }
+}
+
+/* 📱 Tablettes portrait (≤ 768px) */
+@media (max-width: 768px) {
   .discoverSection {
-    padding: 50px 20px;
-    background-size: cover; /* meilleur rendu sur écrans larges mais pas full desktop */
+    padding: 40px 15px;
+    background-attachment: scroll;
   }
 
   .title {
-    font-size: 1.8rem;
-    margin-bottom: 40px;
+    font-size: 1.6rem;
+    margin-bottom: 35px;
   }
 
   .cardContainer {
-    gap: 30px;
-  }
-
-  .card {
-    width: 200px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
   }
 
   .cardImage {
@@ -97,38 +99,6 @@
   }
 }
 
-/* 📱 Tablettes portrait et mobiles larges (≤ 768px) */
-@media (max-width: 768px) {
-  .discoverSection {
-    padding: 40px 15px;
-    background-attachment: scroll; /* désactive le fixed pour performance sur mobile */
-    background-size: cover;
-  }
-
-  .title {
-    font-size: 1.6rem;
-    margin-bottom: 30px;
-  }
-
-  .cardContainer {
-    flex-direction: column;
-    align-items: center;
-    gap: 25px;
-  }
-
-  .card {
-    width: 80%;
-  }
-
-  .cardImage {
-    height: 120px;
-  }
-
-  .card h3 {
-    font-size: 0.95rem;
-  }
-}
-
 /* 📱 Smartphones (≤ 480px) */
 @media (max-width: 480px) {
   .discoverSection {
@@ -137,22 +107,24 @@
 
   .title {
     font-size: 1.4rem;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
   }
 
   .cardContainer {
+    grid-template-columns: 1fr; /* ✅ Une seule carte par ligne */
     gap: 20px;
   }
 
   .card {
     width: 90%;
+    margin: 0 auto;
   }
 
   .cardImage {
-    height: 100px;
+    height: 120px;
   }
 
   .card h3 {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
   }
 }

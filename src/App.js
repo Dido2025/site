@@ -13,7 +13,7 @@ import Login from "./Components/Pages/Auth/Login";
 import Signup from "./Components/Pages/Auth/Signup";
 import Profil from "./Components/Pages/Auth/Profil";
 import MesReservations from "./Components/Pages/Auth/MesReservations";
-import Tourisme from "./Components/Pages/Tourisme";
+import Tourisme from "./Components/Pages/Tourisme/Tourisme";
 import CircuitTouristique from "./Components/Pages/CircuitTouristique/CircuitTouristique";
 
 function AppContent() {

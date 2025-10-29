@@ -552,106 +552,6 @@
 
 /* ...existing code... */
 
-/* Responsive improvements pour country dropdown, language, nav et auth buttons */
-@media (max-width: 900px) {
-  /* empile les éléments du topBar et centre les contrôles */
-  .topBar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.5rem;
-    padding: 0.6rem 1rem;
-    height: auto;
-  }
-
-  /* nav links passent sur plusieurs lignes mais restent scrollables horizontalement */
-  .navLinks {
-    gap: 1rem;
-    justify-content: center;
-    padding: 0.4rem 0;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  /* auth buttons -> plein largeur sous la nav sur petit écran */
-  .authButtons {
-    width: 100%;
-    justify-content: center;
-    margin: 0.5rem 0 0 0;
-  }
-
-  /* language button plus compact */
-  .langButton {
-    padding: 0.35rem 0.8rem;
-    font-size: 0.9rem;
-  }
-
-  /* dropdown adaptif */
-  .langDropdown,
-  .countryDropdown {
-    right: 10px;
-    left: auto;
-  }
-}
-
-/* Mobile : transformer le dropdown pays en bloc plein écran/large pour faciliter toucher */
-@media (max-width: 600px) {
-  .navbar {
-    padding: 0.6rem 0.6rem;
-    gap: 1rem;
-  }
-
-  .navLinks {
-    gap: 0.9rem;
-  }
-
-  .languageSelector {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-  }
-
-  .langDropdown {
-    position: static;
-    width: 100%;
-    border-radius: 8px;
-    padding: 6px 0;
-  }
-
-  .langDropdownButton {
-    padding: 0.65rem 1rem;
-    width: 100%;
-    text-align: center;
-  }
-
-  /* country dropdown full width and stacked for easier touch */
-  .countryDropdown {
-    position: static;
-    width: 100%;
-    box-shadow: none;
-    border-radius: 8px;
-    padding: 6px 0;
-    background: #fff;
-  }
-
-  .countryOption {
-    padding: 0.65rem 1rem;
-    width: 100%;
-    justify-content: flex-start;
-  }
-
-  /* auth buttons adaptent leur taille */
-  .authButton,
-  .authButtonPrimary {
-    padding: 0.45rem 0.9rem;
-    font-size: 0.95rem;
-  }
-
-  /* rendre la barre de navigation scrollable horizontalement si trop d'items */
-  .navbar {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-}
 
 /* Amélioration accessibilité : focus visible sur options */
 .countryOption:focus,
@@ -840,5 +740,74 @@
     padding: 0.5rem 0.9rem;
     font-size: 0.9rem;
     margin-top: 0.3rem;
+  }
+}
+
+/* === MENU BURGER === */
+.menuToggle {
+  display: none;
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  color: var(--primary-blue);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.menuToggle:hover {
+  transform: scale(1.15);
+}
+
+/* Version mobile */
+@media (max-width: 900px) {
+  .menuToggle {
+    display: block;
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    z-index: 2000;
+  }
+
+  .navbar {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 75%;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    background: linear-gradient(135deg, #00172e, #003366);
+    padding: 6rem 2rem 2rem;
+    transition: right 0.4s ease;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .navbarOpen {
+    right: 0;
+  }
+
+  .navbarClosed {
+    right: -100%;
+  }
+
+  .navLinks {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+  }
+
+  .link {
+    font-size: 1.1rem;
+  }
+
+  .rightControls {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .languageSelector,
+  .countrySelector {
+    margin-top: 0.5rem;
   }
 }

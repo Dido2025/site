@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useEffect } from "react";
+import AOS from "aos";
+import "aos/dist/aos.css";
 import styles from "./DiscoverSection.module.css";
 
 // 🖼️ Import des images
@@ -10,6 +12,10 @@ import imgHebergement from "../../../Assets/image_8.jpg";
 import filigrane from "../../../Assets/image-24.jpg";
 
 const DiscoverSection = () => {
+  useEffect(() => {
+    AOS.init({ duration: 800, once: true });
+  }, []);
+
   const cards = [
     { img: imgVehicule, title: "Location de véhicules" },
     { img: imgVol, title: "Réservation de vols" },
@@ -19,14 +25,22 @@ const DiscoverSection = () => {
   ];
 
   return (
-    <section className={styles.discoverSection}>
+    <section
+      className={styles.discoverSection}
+      style={{ backgroundImage: `url(${filigrane})` }}
+    >
       <h2 className={styles.title}>
         À la découverte de <span className={styles.highlight}>AKWABA AFRICA</span>
       </h2>
 
       <div className={styles.cardContainer}>
         {cards.map((card, index) => (
-          <div key={index} className={styles.card}>
+          <div
+            key={index}
+            className={styles.card}
+            data-aos="fade-up"
+            data-aos-delay={index * 150}
+          >
             <img src={card.img} alt={card.title} className={styles.cardImage} />
             <h3>{card.title}</h3>
           </div>

@@ -1,15 +1,15 @@
 import React from "react";
 import styles from "./Tourisme.module.css";
 import { FaMapMarkerAlt, FaStar, FaClock, FaSun, FaShieldAlt, FaDollarSign } from "react-icons/fa";
-import img1 from '../../Assets/tourism.jpg'
-import img2 from '../../Assets/tourisme1.jpg'
-import img3 from '../../Assets/tourisme2.jpg'
-import img4 from '../../Assets/tourisme3.jpg'
-import img5 from '../../Assets/tourisme4.jpg'
-import img6 from '../../Assets/tourisme5.jpg'
-import img7 from '../../Assets/tourisme6.jpg'
-import img8 from '../../Assets/tourisme7.jpg'
-import img9 from '../../Assets/tourisme4.jpg'
+import img1 from '../../../Assets/cascade_de_kpime.jpeg'
+import img2 from '../../../Assets/palaisroyaldabomey.jpeg'
+import img3 from '../../../Assets/parcdewaza.jpeg'
+import img4 from '../../../Assets/tourisme3.jpg'
+import img5 from '../../../Assets/tourisme4.jpg'
+import img6 from '../../../Assets/tourisme5.jpg'
+import img7 from '../../../Assets/tourisme6.jpg'
+import img8 from '../../../Assets/tourisme7.jpg'
+import img9 from '../../../Assets/tourisme4.jpg'
 import { useTranslation } from "react-i18next";
 
 const Tourisme = () => {
@@ -47,7 +47,7 @@ const Tourisme = () => {
       prix: "15000 FCFA",
       rating: 4.7,
       votes: 156,
-      titre: "Parc National du W",
+      titre: "Parc National du Waza",
       lieu: "Niger",
       description: "Un vaste parc naturel abritant une faune exceptionnelle : éléphants, lions, buffles et plus encore.",
       duree: "1-3 jours",
