@@ -459,3 +459,155 @@
   background: #f59e0b;
   color: white;
 }
+
+
+/* === RESPONSIVE === */
+
+/* 💻 Écrans moyens / Tablettes paysage (≤ 1024px) */
+@media (max-width: 1024px) {
+  .hero {
+    height: 60vh;
+    padding: 0 20px;
+  }
+
+  .overlay {
+    padding: 30px;
+  }
+
+  .overlay h1 {
+    font-size: 32px;
+  }
+
+  .overlay p {
+    font-size: 16px;
+    max-width: 90%;
+  }
+
+  .grid {
+    padding: 0 40px 30px;
+    gap: 20px;
+  }
+
+  .card img {
+    height: 180px;
+  }
+
+  .cta {
+    margin: 40px 40px;
+    padding: 35px 15px;
+  }
+}
+
+/* 📱 Tablettes portrait et petits laptops (≤ 768px) */
+@media (max-width: 768px) {
+  .hero {
+    height: 50vh;
+  }
+
+  .overlay {
+    padding: 25px;
+  }
+
+  .overlay h1 {
+    font-size: 28px;
+  }
+
+  .overlay p {
+    font-size: 14px;
+    max-width: 95%;
+  }
+
+  .heroBtns button {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  .stats {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    padding: 0 20px 20px;
+  }
+
+  .card img {
+    height: 160px;
+  }
+
+  .whyGrid div {
+    width: 220px;
+    padding: 20px;
+  }
+
+  .cta {
+    margin: 30px 20px;
+    padding: 30px 15px;
+  }
+
+  .ctaButtons {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+/* 📱 Smartphones (≤ 480px) */
+@media (max-width: 480px) {
+  .hero {
+    height: 40vh;
+  }
+
+  .overlay {
+    padding: 20px;
+  }
+
+  .overlay h1 {
+    font-size: 22px;
+  }
+
+  .overlay p {
+    font-size: 13px;
+  }
+
+  .heroBtns button {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .stats div {
+    min-width: 150px;
+    padding: 15px 20px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    padding: 0 15px 15px;
+    gap: 15px;
+  }
+
+  .card img {
+    height: 140px;
+  }
+
+  .whyGrid {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .whyGrid div {
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .cta {
+    margin: 20px 15px;
+    padding: 25px 10px;
+  }
+
+  .ctaButtons {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

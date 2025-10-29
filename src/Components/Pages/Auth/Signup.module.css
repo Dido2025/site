@@ -151,9 +151,149 @@
 }
 
 /* Responsive */
-@media (max-width: 900px) {
-  .container { flex-direction: column; height: auto; }
-  .left, .right { flex: unset; width: 100%; padding: 30px; }
-  .row { flex-direction: column; }
-  .form { max-width: 100%; }
+/* --- RESPONSIVE --- */
+
+/* 💻 Écrans moyens (≤ 1024px) — tablettes horizontales et petits laptops */
+@media (max-width: 1024px) {
+  .container {
+    height: auto;
+    flex-direction: row;
+    padding: 0;
+  }
+
+  .left, .right {
+    padding: 40px;
+  }
+
+  .leftContent h2 {
+    font-size: 1.8rem;
+  }
+
+  .right h2 {
+    font-size: 1.5rem;
+  }
+
+  .row {
+    gap: 10px;
+  }
+
+  .inputGroup input {
+    font-size: 0.9rem;
+  }
+
+  .submitBtn {
+    padding: 10px 14px;
+  }
+}
+
+/* 📱 Tablettes et mobiles moyens (≤ 768px) */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .left {
+    order: 1;
+    padding: 35px 25px;
+    background-position: center;
+  }
+
+  .leftContent {
+    padding: 20px;
+    border-radius: 8px;
+  }
+
+  .leftContent h2 {
+    font-size: 1.6rem;
+  }
+
+  .right {
+    order: 2;
+    width: 100%;
+    padding: 35px 25px;
+  }
+
+  .row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .form {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .submitBtn {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .logo {
+    text-align: center;
+  }
+
+  .right h2, .right p {
+    text-align: center;
+  }
+}
+
+/* 📱 Petits smartphones (≤ 480px) */
+@media (max-width: 480px) {
+  .container {
+    padding: 0;
+  }
+
+  .left {
+    padding: 25px 15px;
+  }
+
+  .leftContent {
+    padding: 16px;
+  }
+
+  .leftContent h2 {
+    font-size: 1.3rem;
+  }
+
+  .leftContent p {
+    font-size: 0.9rem;
+  }
+
+  .right {
+    padding: 25px 15px;
+  }
+
+  .right h2 {
+    font-size: 1.2rem;
+  }
+
+  .form {
+    gap: 10px;
+  }
+
+  .inputGroup {
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+
+  .inputGroup input {
+    font-size: 0.85rem;
+  }
+
+  .checkboxRow {
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+  }
+
+  .submitBtn {
+    width: 100%;
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  .bottomText {
+    text-align: center;
+    font-size: 0.85rem;
+  }
 }

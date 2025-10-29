@@ -190,3 +190,162 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* === RESPONSIVITÉ TABLETTE (768px et moins) === */
+@media (max-width: 768px) {
+  .footer {
+    padding: 30px 6% 18px;
+    text-align: center;
+  }
+
+  .container {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    justify-items: center;
+  }
+
+  .about .description {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .socials {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .links h3,
+  .paysSection h3 {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  .links ul {
+    padding: 0;
+  }
+
+  .links li {
+    margin-bottom: 6px;
+  }
+
+  .paysGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .paysCard {
+    width: 120px;
+  }
+
+  .flag {
+    width: 18px;
+  }
+
+  .copy {
+    font-size: 0.75rem;
+    margin-top: 20px;
+  }
+}
+
+/* === RESPONSIVITÉ MOBILE (480px et moins) === */
+@media (max-width: 480px) {
+  .footer {
+    padding: 25px 5% 15px;
+    text-align: center;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    justify-items: center;
+  }
+
+  .about {
+    text-align: center;
+  }
+
+  .about .logo {
+    font-size: 1.3rem;
+  }
+
+  .about .description {
+    font-size: 0.8rem;
+    color: #e2e2e2;
+    max-width: 90%;
+    margin: 0 auto 15px;
+  }
+
+  .socials {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .links h3,
+  .paysSection h3 {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .links ul {
+    text-align: center;
+  }
+
+  .links a {
+    font-size: 0.85rem;
+  }
+
+  .paysGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .paysCard {
+    width: 100%;
+    max-width: 240px;
+    margin: 0 auto;
+  }
+
+  .paysCard p {
+    font-size: 0.8rem;
+  }
+
+  .flagRow {
+    gap: 5px;
+  }
+
+  .copy {
+    font-size: 0.7rem;
+    padding-top: 12px;
+  }
+}
+
+/* === RESPONSIVITÉ PETIT MOBILE (360px et moins) === */
+@media (max-width: 360px) {
+  .footer {
+    padding: 20px 4%;
+  }
+
+  .about .logo {
+    font-size: 1.1rem;
+  }
+
+  .paysCard {
+    width: 100%;
+    font-size: 0.75rem;
+  }
+
+  .flag {
+    width: 16px;
+  }
+
+  .socials a {
+    width: 26px;
+    height: 26px;
+    font-size: 0.8rem;
+  }
+
+  .copy {
+    font-size: 0.65rem;
+  }
+}

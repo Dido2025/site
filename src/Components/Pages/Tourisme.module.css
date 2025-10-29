@@ -175,3 +175,150 @@
   color: #555;
   font-size: 0.9rem;
 }
+
+/* === RESPONSIVE TOURISME === */
+
+/* Tablettes & petits écrans (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .hero {
+    height: 60vh;
+    padding: 0 1rem;
+  }
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+  .heroBtns button {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+  .cards {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .card img {
+    height: 200px;
+  }
+  .cardContent {
+    padding: 1rem;
+  }
+  .priceBadge, .rating {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.6rem;
+  }
+  .tags span {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+  }
+  .btnGroup button {
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+  }
+  .tipCards {
+    justify-content: center;
+  }
+  .tip {
+    width: 250px;
+    margin: 0.8rem;
+  }
+  .tip p {
+    font-size: 0.85rem;
+  }
+}
+
+/* Petits appareils / mobiles (max-width: 768px) */
+@media (max-width: 768px) {
+  .hero {
+    height: 50vh;
+    padding: 0 0.5rem;
+  }
+  .hero h1 {
+    font-size: 2rem;
+  }
+  .hero p {
+    font-size: 0.9rem;
+  }
+  .heroBtns button {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    margin: 0.3rem;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  .card img {
+    height: 180px;
+  }
+  .priceBadge, .rating {
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+  }
+  .tags span {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+  }
+  .btnGroup {
+    flex-direction: column;
+  }
+  .btnGroup button {
+    margin: 0.2rem 0;
+    padding: 0.5rem 0;
+  }
+  .tip {
+    width: 220px;
+    margin: 0.5rem;
+  }
+  .tip p {
+    font-size: 0.8rem;
+  }
+}
+
+/* Très petits écrans / smartphones (max-width: 480px) */
+@media (max-width: 480px) {
+  .hero {
+    height: 40vh;
+    padding: 0 0.5rem;
+  }
+  .hero h1 {
+    font-size: 1.6rem;
+  }
+  .hero p {
+    font-size: 0.8rem;
+  }
+  .heroBtns button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.75rem;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .card img {
+    height: 150px;
+  }
+  .priceBadge, .rating {
+    font-size: 0.7rem;
+    padding: 0.15rem 0.4rem;
+  }
+  .tags span {
+    font-size: 0.65rem;
+    padding: 0.15rem 0.5rem;
+  }
+  .btnGroup button {
+    padding: 0.4rem 0;
+    font-size: 0.75rem;
+  }
+  .tip {
+    width: 180px;
+    margin: 0.3rem;
+  }
+  .tip h3 {
+    font-size: 1rem;
+  }
+  .tip p {
+    font-size: 0.75rem;
+  }
+}

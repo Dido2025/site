@@ -363,18 +363,22 @@
   color: white !important;
 }
 
-/* =================== RESPONSIVE =================== */
-@media (max-width: 992px) {
+/* Tablettes et mobiles larges (≤ 1024px) */
+@media (max-width: 1024px) {
   .container {
     flex-direction: column;
+    padding: 20px;
+  }
+
+  .sidebar {
+    width: 100%;
+    margin-bottom: 20px;
   }
 
   .results {
-    order: -1;
+    width: 100%;
   }
-}
 
-@media (max-width: 576px) {
   .flightCard {
     flex-direction: column;
     align-items: flex-start;
@@ -387,13 +391,44 @@
     width: 100%;
   }
 
-  .features {
-    justify-content: flex-start;
-    width: 100%;
-  }
-
   .price {
     width: 100%;
     text-align: left;
+  }
+}
+
+/* Mobiles (≤ 480px) */
+@media (max-width: 480px) {
+  .overlay h1 {
+    font-size: 1.8rem;
+  }
+
+  .overlay p {
+    font-size: 1rem;
+  }
+
+  .heroBtns button {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  .flightCard {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  border-radius: 12px;
+}
+
+
+  .features {
+    flex-wrap: wrap;
+  }
+
+  .price h3 {
+    font-size: 1rem;
+  }
+
+  .price button {
+    padding: 6px 12px;
+    font-size: 0.9rem;
   }
 }

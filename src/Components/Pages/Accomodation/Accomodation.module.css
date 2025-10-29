@@ -335,3 +335,95 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* === RESPONSIVE === */
+
+/* === Tablettes === */
+@media (max-width: 992px) {
+  .container {
+    flex-direction: column;
+    padding: 2rem 5%;
+  }
+
+  .sidebar {
+    width: 100%;
+    position: static;
+    margin-bottom: 2rem;
+  }
+
+  .list h2 {
+    text-align: center;
+  }
+}
+
+/* === Mobiles moyens === */
+@media (max-width: 768px) {
+  .hero {
+    height: 45vh;
+  }
+
+  .overlay {
+    padding: 2rem;
+  }
+
+  .overlay h1 {
+    font-size: 2rem;
+  }
+
+  .overlay p {
+    font-size: 1rem;
+  }
+
+  .heroBtns {
+    flex-direction: column;
+  }
+
+  .grid {
+    gap: 1.2rem;
+  }
+
+  .card h3 {
+    font-size: 1.1rem;
+  }
+}
+
+/* === Petits mobiles === */
+@media (max-width: 480px) {
+  .hero {
+    height: 40vh;
+  }
+
+  .overlay {
+    padding: 1.5rem;
+    border-radius: 0.8rem;
+  }
+
+  .overlay h1 {
+    font-size: 1.6rem;
+  }
+
+  .overlay p {
+    font-size: 0.95rem;
+  }
+
+  .container {
+    padding: 1rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .sidebar {
+    padding: 1.2rem;
+  }
+
+  .searchBtn {
+    padding: 0.7rem;
+  }
+
+  .btn {
+    font-size: 0.9rem;
+  }
+}

@@ -237,3 +237,171 @@ h2 {
     order: 1;
   }
 }
+
+/* === RESPONSIVE === */
+
+/* 💻 Écrans moyens (≤ 1024px) — Tablettes horizontales et petits laptops */
+@media (max-width: 1024px) {
+  .hero {
+    height: 50vh;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+  }
+
+  .container {
+    width: 95%;
+    gap: 1.5rem;
+  }
+
+  .sidebar {
+    flex: 1.2;
+    padding: 1.2rem;
+  }
+
+  .list {
+    flex: 2.8;
+  }
+
+  .card {
+    border-radius: 12px;
+  }
+
+  .carImage {
+    height: 160px;
+  }
+}
+
+/* 📱 Tablettes et mobiles moyens (≤ 768px) */
+@media (max-width: 768px) {
+  .hero {
+    height: 45vh;
+    background-position: center;
+  }
+
+  .overlay {
+    padding: 2rem;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .heroBtns {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+
+  .heroBtns button {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.95rem;
+  }
+
+  .container {
+    flex-direction: column;
+    width: 92%;
+  }
+
+  .sidebar {
+    order: 2;
+    width: 100%;
+    padding: 1.2rem;
+  }
+
+  .list {
+    order: 1;
+    width: 100%;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+
+  .card {
+    border-radius: 10px;
+  }
+
+  .prix {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 0.7rem;
+  }
+}
+
+/* 📱 Petits smartphones (≤ 480px) */
+@media (max-width: 480px) {
+  .hero {
+    height: 40vh;
+  }
+
+  .overlay {
+    padding: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: 1.5rem;
+  }
+
+  .hero p {
+    font-size: 0.9rem;
+  }
+
+  .heroBtns button {
+    padding: 0.5rem 1rem;
+    margin: 0.2rem;
+    font-size: 0.9rem;
+  }
+
+  .container {
+    width: 90%;
+    margin: 1.5rem auto;
+    gap: 1rem;
+  }
+
+  .sidebar {
+    padding: 1rem;
+  }
+
+  .searchBox input,
+  .searchBox select {
+    font-size: 0.9rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .carImage {
+    height: 150px;
+  }
+
+  .details,
+  .prix {
+    padding: 0.5rem 0.8rem;
+  }
+
+  .nouveauPrix {
+    font-size: 1.1rem;
+  }
+
+  .btn {
+    width: 100%;
+    font-size: 0.9rem;
+    padding: 0.6rem;
+  }
+}

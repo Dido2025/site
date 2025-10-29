@@ -1,49 +1,56 @@
-/* layout */
-:root{
-  --primary:#001f3f;
-  --accent:#f4b400;
-  --muted:#6b7280;
-  --border:#e6e6e6;
-  --input-bg:#fff;
+/* === VARIABLES === */
+:root {
+  --primary: #001f3f;
+  --accent: #f4b400;
+  --muted: #6b7280;
+  --border: #e6e6e6;
+  --input-bg: #fff;
 }
 
+/* === CONTAINER GLOBAL === */
 .container {
   display: flex;
   height: 100vh;
-  font-family: 'Inter', sans-serif;
+  font-family: "Inter", sans-serif;
+  overflow: hidden;
 }
 
-/* LEFT = formulaire (blanc) */
+/* === LEFT SECTION : FORMULAIRE === */
 .left {
   flex: 1;
   background-color: #ffffff;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 50px;
+  padding: 60px 70px;
+  min-width: 320px;
 }
 
 .logo {
   color: var(--primary);
   font-family: "Pacifico", cursive;
-  margin: 0 0 12px;
+  margin: 0 0 16px;
+  font-size: 1.8rem;
 }
 
 .left h2 {
   color: var(--primary);
-  margin: 0 0 8px;
+  font-size: 1.7rem;
+  margin-bottom: 8px;
 }
 
 .left p {
   color: var(--muted);
-  margin: 0 0 18px;
+  margin-bottom: 22px;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
-/* FORM */
+/* === FORMULAIRE === */
 .form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   max-width: 520px;
   width: 100%;
 }
@@ -53,7 +60,7 @@
   color: var(--muted);
 }
 
-/* input with icon */
+/* === INPUT AVEC ICÔNE === */
 .inputGroup {
   position: relative;
   display: flex;
@@ -62,6 +69,12 @@
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 8px 12px;
+  transition: border-color 0.3s ease;
+}
+
+.inputGroup:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(244, 180, 0, 0.2);
 }
 
 .inputIcon {
@@ -70,7 +83,7 @@
   align-items: center;
   justify-content: center;
   margin-right: 10px;
-  font-size: 1rem;
+  font-size: 1.1rem;
   width: 28px;
 }
 
@@ -84,12 +97,13 @@
   color: #111827;
 }
 
-/* checkbox + forgot */
+/* === OPTIONS BAS FORM === */
 .rowCheckbox {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
 }
 
 .checkboxRow {
@@ -104,11 +118,15 @@
   color: var(--muted);
   text-decoration: none;
   font-size: 0.95rem;
+  transition: color 0.3s ease;
 }
 
-.forgot:hover { text-decoration: underline; }
+.forgot:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
 
-/* submit */
+/* === BOUTON SOUMISSION === */
 .submitBtn {
   background-color: var(--primary);
   color: #fff;
@@ -117,45 +135,64 @@
   border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
-  margin-top: 6px;
-  max-width: 220px;
+  margin-top: 10px;
+  max-width: 240px;
+  transition: all 0.3s ease;
 }
 
 .submitBtn:hover {
   background-color: var(--accent);
   color: var(--primary);
+  transform: translateY(-2px);
 }
 
-/* social */
+/* === RESEAUX SOCIAUX === */
 .social {
-  margin-top: 14px;
+  margin-top: 20px;
 }
 
 .social p {
   color: var(--muted);
-  margin: 0 0 8px;
+  margin: 0 0 10px;
+  font-size: 0.95rem;
+}
+
+.socialBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .socialBtns button {
-  margin-right: 8px;
-  background-color: white;
+  background-color: #fff;
   border: 1px solid var(--primary);
   color: var(--primary);
   cursor: pointer;
   border-radius: 6px;
   padding: 8px 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
 }
 
-/* bottom text */
+.socialBtns button:hover {
+  background-color: var(--primary);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* === TEXTE BAS === */
 .bottomText {
-  margin-top: 14px;
+  margin-top: 20px;
   color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
 }
 
-/* RIGHT = image area */
+/* === RIGHT SECTION : IMAGE === */
 .right {
   flex: 1;
-  background: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=60") center/cover no-repeat;
+  background: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=60")
+    center/cover no-repeat;
   color: white;
   display: flex;
   align-items: center;
@@ -165,9 +202,10 @@
 
 .rightContent {
   text-align: center;
-  background: rgba(0,0,0,0.25);
-  padding: 24px;
-  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 28px;
+  border-radius: 12px;
+  max-width: 480px;
 }
 
 .rightContent h2 {
@@ -177,12 +215,102 @@
 }
 
 .rightContent p {
-  color: rgba(255,255,255,0.9);
+  color: rgba(255, 255, 255, 0.9);
   margin: 0;
+  line-height: 1.5;
 }
 
-/* responsive */
-@media (max-width: 900px) {
-  .container { flex-direction: column; height: auto; }
-  .left, .right { width: 100%; padding: 30px; }
+/* === RESPONSIVE DESIGN === */
+
+/* Tablette */
+@media (max-width: 992px) {
+  .container {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .left,
+  .right {
+    width: 100%;
+    padding: 40px 8%;
+  }
+
+  .right {
+    height: 320px;
+    padding: 30px;
+  }
+
+  .rightContent {
+    padding: 20px;
+    max-width: 400px;
+  }
+}
+
+/* Mobile moyen */
+@media (max-width: 600px) {
+  .left {
+    padding: 35px 24px;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .left h2 {
+    font-size: 1.4rem;
+  }
+
+  .left p {
+    font-size: 0.95rem;
+  }
+
+  .form {
+    gap: 10px;
+  }
+
+  .inputGroup {
+    padding: 6px 10px;
+  }
+
+  .submitBtn {
+    width: 100%;
+    max-width: none;
+  }
+
+  .socialBtns {
+    justify-content: center;
+  }
+
+  .right {
+    height: 250px;
+    padding: 20px;
+  }
+
+  .rightContent h2 {
+    font-size: 1.5rem;
+  }
+
+  .rightContent p {
+    font-size: 0.9rem;
+  }
+}
+
+/* Petit mobile */
+@media (max-width: 400px) {
+  .left {
+    padding: 25px 18px;
+  }
+
+  .right {
+    display: none; /* On masque l’image pour gagner de la place */
+  }
+
+  .left h2 {
+    font-size: 1.3rem;
+  }
+
+  .submitBtn {
+    font-size: 0.9rem;
+    padding: 10px 12px;
+  }
 }

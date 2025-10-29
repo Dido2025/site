@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -38,6 +38,28 @@ const Navbar = () => {
   const [selectedCountry, setSelectedCountry] = useState(countries[0]);
   const [showCountryDropdown, setShowCountryDropdown] = useState(false);
 
+   // fermer dropdowns si clic en dehors (optionnel mais recommandé)
+  useEffect(() => {
+    const onDocClick = (e) => {
+      // si le clic n'est pas dans un dropdown, fermer
+      if (!e.target.closest?.(".countrySelector") && showCountryDropdown) {
+        setShowCountryDropdown(false);
+      }
+      if (!e.target.closest?.(".languageSelector") && showLangDropdown) {
+        setShowLangDropdown(false);
+      }
+    };
+    document.addEventListener("click", onDocClick);
+    return () => document.removeEventListener("click", onDocClick);
+  }, [showCountryDropdown, showLangDropdown]);
+
+   // appelé quand l'utilisateur choisit un pays : sélection + fermeture du menu
+  const handleCountrySelect = (country) => {
+    setSelectedCountry(country);
+    setShowCountryDropdown(false); // <- fermeture immédiate
+    // TODO: actions additionnelles (stockage, requête, etc.)
+  };
+
 
   const initialLang = (i18n.language || "fr").split?.("-")?.[0] || "fr";
   const [currentLang, setCurrentLang] = useState(initialLang);
@@ -69,43 +91,33 @@ const Navbar = () => {
         </div>
 
         <div className={styles.rightControls}>
-          {/* Sélecteur de pays */}
           <div className={styles.countrySelector}>
-            <button
-  className={styles.countryButton}
-  onClick={() => setShowCountryDropdown((prev) => !prev)}
->
-              <img
-    src={selectedCountry.flag}
-    alt={selectedCountry.name}
-    className={styles.countryFlag}
-  />
-  <span>{selectedCountry.name}</span>
-</button>
-            <div className={styles.countryDropdown}>
-              {showCountryDropdown && (
-  <div className={styles.countryDropdown}>
-    {countries.map((country) => (
       <button
-        key={country.code}
-        onClick={() => {
-          setSelectedCountry(country); // sélectionne le pays
-          setShowCountryDropdown(false); // ferme le dropdown
-        }}
-        className={styles.countryOption}
+        className={styles.countryButton}
+        onClick={() => setShowCountryDropdown((s) => !s)}
+        aria-expanded={showCountryDropdown}
+        aria-haspopup="true"
       >
-        <img
-          src={country.flag}
-          alt={country.name}
-          className={styles.countryFlag}
-        />
-        {country.name}
+        <img src={selectedCountry.flag} alt={selectedCountry.name} className={styles.countryFlag} />
+        <span>{selectedCountry.name}</span>
       </button>
-    ))}
-  </div>
-)}
 
-            </div>
+      {showCountryDropdown && (
+        <div className={styles.countryDropdown} role="menu">
+          {countries.map((c) => (
+            <button
+              key={c.code}
+              className={styles.countryOption}
+              onClick={() => handleCountrySelect(c)} // <- ferme le menu
+              role="menuitem"
+            >
+              <img src={c.flag} alt={c.name} className={styles.countryFlag} />
+              <span>{c.name}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
           </div>
 
           {/* Sélecteur de langue */}
@@ -135,7 +147,6 @@ const Navbar = () => {
               </div>
             )}
           </div>
-        </div>
       </div>
 
       {/* ====== NAVIGATION ====== */}
