@@ -23,11 +23,11 @@ const carsData = [
   { id: 3, type: "4x4", marque: "Range Rover Evoque", image: quatrexquatre, lieu: "Cocody, Abidjan", carburant: "Essence", sieges: 5, prix: 180, ancienPrix: 200, reduction: "-10%" },
   { id: 4, type: "Citadine", marque: "Hyundai i10", image: citadine, lieu: "Treichville, Abidjan", carburant: "Essence", sieges: 4, prix: 45, ancienPrix: 55, reduction: "-18%" },
   { id: 5, type: "Pickup", marque: "Ford Ranger", image: pickup, lieu: "Yopougon, Abidjan", carburant: "Diesel", sieges: 5, prix: 90, ancienPrix: 110, reduction: "-18%" },
-  { id: 6, type: "Utilitaire", marque: "Peugeot Boxer", image: utilitaire, lieu: "Marcory, Abidjan", carburant: "Diesel", sieges: 3, prix: 75, ancienPrix: 95, reduction: "-21%" },
-  { id: 7, type: "Cabriolet", marque: "BMW Z4", image: cabriolet, lieu: "Riviera, Abidjan", carburant: "Essence", sieges: 2, prix: 200, ancienPrix: 240, reduction: "-17%" },
-  { id: 8, type: "Sport", marque: "Porsche 911", image: sport, lieu: "Zone 4, Abidjan", carburant: "Essence", sieges: 2, prix: 350, ancienPrix: 400, reduction: "-12%" },
-  { id: 9, type: "Van", marque: "Mercedes Vito", image: van, lieu: "Port-Bouët, Abidjan", carburant: "Diesel", sieges: 8, prix: 150, ancienPrix: 170, reduction: "-12%" },
-  { id: 10, type: "Mini", marque: "Mini Cooper", image: mini, lieu: "Angré, Abidjan", carburant: "Essence", sieges: 4, prix: 80, ancienPrix: 100, reduction: "-20%" },
+  { id: 6, type: "Utilitaire", marque: "2025 Peugeot 408 GT", image: utilitaire, lieu: "Marcory, Abidjan", carburant: "Diesel", sieges: 3, prix: 75, ancienPrix: 95, reduction: "-21%" },
+  { id: 7, type: "Cabriolet", marque: "BMW M5", image: cabriolet, lieu: "Riviera, Abidjan", carburant: "Essence", sieges: 2, prix: 200, ancienPrix: 240, reduction: "-17%" },
+  { id: 8, type: "Berline", marque: "Chevrolet Onix Sedan", image: sport, lieu: "Zone 4, Abidjan", carburant: "Essence", sieges: 2, prix: 350, ancienPrix: 400, reduction: "-12%" },
+  { id: 9, type: "Berline", marque: "Audi", image: van, lieu: "Port-Bouët, Abidjan", carburant: "Diesel", sieges: 8, prix: 150, ancienPrix: 170, reduction: "-12%" },
+  { id: 10, type: "Mini", marque: "Suzuki", image: mini, lieu: "Angré, Abidjan", carburant: "Essence", sieges: 4, prix: 80, ancienPrix: 100, reduction: "-20%" },
 ];
 
 const Car = () => {
@@ -130,12 +130,14 @@ const Car = () => {
                     <img src={seatIcon} alt="sièges" className={styles.iconSmall} /> {v.sieges} {t("seats")}
                   </span>
                 </div>
-
+                 {/* --- Prix  
                 <div className={styles.prix}>
                   <span className={styles.ancienPrix}>{v.ancienPrix}€</span>
                   <span className={styles.nouveauPrix}>{v.prix}€</span>
                   <span className={styles.unit}>/ {t("perDay")}</span>
                 </div>
+                --- */}
+                
 
                 <button className={styles.btn}>{t("rentNow")}</button>
               </div>

@@ -1,15 +1,18 @@
 import React from "react";
 import styles from "./Tourisme.module.css";
 import { FaMapMarkerAlt, FaStar, FaClock, FaSun, FaShieldAlt, FaDollarSign } from "react-icons/fa";
-import img1 from '../../../Assets/cascade_de_kpime.jpeg'
-import img2 from '../../../Assets/palaisroyaldabomey.jpeg'
+import img1 from '../../../Assets/cascade_kpime.jpg'
+import img2 from '../../../Assets/palais_abomey.jpg'
 import img3 from '../../../Assets/parcdewaza.jpeg'
-import img4 from '../../../Assets/tourisme3.jpg'
-import img5 from '../../../Assets/tourisme4.jpg'
-import img6 from '../../../Assets/tourisme5.jpg'
-import img7 from '../../../Assets/tourisme6.jpg'
-import img8 from '../../../Assets/tourisme7.jpg'
-import img9 from '../../../Assets/tourisme4.jpg'
+import img4 from '../../../Assets/grand-popo.jpg'
+import img5 from '../../../Assets/agou.jpg'
+import img6 from '../../../Assets/Lac_togo.jpg'
+import img7 from '../../../Assets/dantokpa.jpg'
+import img8 from '../../../Assets/temberma.jpg'
+import img9 from '../../../Assets/parc.jpg'
+import img10 from '../../../Assets/basilique.jpg'
+import img11 from '../../../Assets/bouake.jpg'
+import img12 from '../../../Assets/abidjan.jpg'
 import { useTranslation } from "react-i18next";
 
 const Tourisme = () => {
@@ -132,6 +135,49 @@ const Tourisme = () => {
       periode: "Décembre - Avril",
       tags: ["Safari", "Nature", "Aventure"],
     },
+
+    {
+    id: 10,
+    image: img10,
+    prix: "Gratuit",
+    rating: 4.9,
+    votes: 210,
+    titre: "Basilique Notre-Dame de la Paix",
+    lieu: "Yamoussoukro, Côte d’Ivoire",
+    description:
+      "Symbole de paix et de foi, cette basilique monumentale, inspirée de la Basilique Saint-Pierre de Rome, est l’une des plus grandes églises du monde. Elle impressionne par son dôme, ses vitraux et ses jardins paisibles.",
+    duree: "1-2h",
+    periode: "Toute l’année",
+    tags: ["Patrimoine", "Architecture", "Culture", "Spiritualité"],
+  },
+  {
+    id: 11,
+    image: img11,
+    prix: "Selon hébergement",
+    rating: 4.7,
+    votes: 156,
+    titre: "N’Zi River Lodge",
+    lieu: "Bouaké, Côte d’Ivoire",
+    description:
+      "Un écolodge en pleine nature, niché au bord de la rivière N’Zi, offrant un cadre parfait pour le repos, la découverte de la faune et les balades en forêt. Idéal pour les amateurs d’écotourisme et de sérénité.",
+    duree: "Séjour libre",
+    periode: "Octobre à mai",
+    tags: ["Nature", "Écotourisme", "Détente", "Safari"],
+  },
+  {
+    id: 12,
+    image: img12,
+    prix: "À partir de 90 000 FCFA",
+    rating: 4.8,
+    votes: 198,
+    titre: "Hôtel Tiama",
+    lieu: "Abidjan, Côte d’Ivoire",
+    description:
+      "Un hôtel 5 étoiles moderne situé au cœur du Plateau à Abidjan. Réputé pour son confort, son service haut de gamme et sa proximité avec les principaux centres d’affaires et attractions de la ville.",
+    duree: "Séjour libre",
+    periode: "Toute l’année",
+    tags: ["Luxe", "Hébergement", "Affaires", "Confort"],
+  },
   ];
 
   return (
@@ -151,10 +197,25 @@ const Tourisme = () => {
       </header>
 
       {/* === ATTRACTIONS === */}
-      <section className={styles.attractions}> <h2>{t("mustSeeDestinations")}</h2> <div className={styles.cards}> {attractions.map((item) => ( <div key={item.id} className={styles.card}> <img src={item.image} alt={item.titre} /> <div className={styles.cardContent}> <div className={styles.priceBadge}>{item.prix}</div> <div className={styles.rating}> <FaStar color="gold" /> {item.rating} ({item.votes}) </div> <h3>{item.titre}</h3> <p className={styles.location}> <FaMapMarkerAlt /> {item.lieu} </p> <p>{item.description}</p> <p className={styles.details}> <FaClock /> {item.duree} | {item.periode} </p> <div className={styles.tags}> {item.tags.map((tag, i) => ( <span key={i}>{tag}</span> ))} </div> <div className={styles.btnGroup}> <button>{t("detailsBtn")}</button> <button className={styles.locate}>{t("locateBtn")}</button> </div> </div> </div> ))} </div> </section>
+      <section className={styles.attractions}> 
+        <h2>{t("mustSeeDestinations")}</h2>
+         <div className={styles.cards}> 
+          {attractions.map((item) => ( 
+            <div key={item.id} className={styles.card}> <img src={item.image} alt={item.titre} /> 
+            <div className={styles.cardContent}>
+          {/* === prix ===   <div className={styles.priceBadge}>{item.prix}</div>*/}
+             <div className={styles.rating}> <FaStar color="gold" /> {item.rating} ({item.votes}) </div> <h3>{item.titre}</h3> <p className={styles.location}> <FaMapMarkerAlt /> {item.lieu} </p> <p>{item.description}</p> <p className={styles.details}> <FaClock /> {item.duree} | {item.periode} </p> <div className={styles.tags}> {item.tags.map((tag, i) => ( <span key={i}>{tag}</span> ))} </div> <div className={styles.btnGroup}> <button>{t("detailsBtn")}</button> <button className={styles.locate}>{t("locateBtn")}</button> </div> </div> </div> ))} </div> </section>
 
       {/* === CONSEILS === */}
-      <section className={styles.tips}> <h2>{t("travelTips")}</h2> <div className={styles.tipCards}> <div className={styles.tip}> <FaShieldAlt size={28} color="#009688" /> <h3>{t("healthSafetyTitle")}</h3> <p>{t("healthSafetyText")}</p> </div> <div className={styles.tip}> <FaSun size={28} color="#ff9800" /> <h3>{t("climateTitle")}</h3> <p>{t("climateText")}</p> </div> <div className={styles.tip}> <FaDollarSign size={28} color="#4caf50" /> <h3>{t("currencyTitle")}</h3> <p>{t("currencyText")}</p> </div> </div> </section>
+      <section className={styles.tips}> <h2>{t("travelTips")}</h2> 
+      <div className={styles.tipCards}> 
+        <div className={styles.tip}> <FaShieldAlt size={28} color="#009688" /> 
+        <h3>{t("healthSafetyTitle")}</h3> <p>{t("healthSafetyText")}</p> 
+        </div> <div className={styles.tip}> <FaSun size={28} color="#ff9800" /> 
+        <h3>{t("climateTitle")}</h3> <p>{t("climateText")}</p>
+         </div> <div className={styles.tip}> <FaDollarSign size={28} color="#4caf50" /> 
+         <h3>{t("currencyTitle")}</h3> <p>{t("currencyText")}</p> 
+         </div> </div> </section>
     </div>
   );
 };
