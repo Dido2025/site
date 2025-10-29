@@ -88,10 +88,19 @@
   overflow: hidden;
 }
 
+/* === SECTION PRINCIPALE === */
+.discoverSection {
+  position: relative;
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #f8faff;
+  overflow: hidden;
+}
+
 /* === IMAGE EN FILIGRANE === */
 .discoverSection::before {
   content: "";
-  position: absolute; /* ✅ commence ici, pas en haut de la page */
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
@@ -106,6 +115,7 @@
   filter: grayscale(60%) contrast(120%) brightness(95%);
 }
 
+/* === TITRE === */
 .discoverTitle {
   font-size: 2rem;
   font-weight: 600;
@@ -120,10 +130,10 @@
   font-weight: 800;
 }
 
+/* === CONTENEUR DES CARTES === */
 .discoverCards {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
   gap: 40px;
   position: relative;
   z-index: 1;
@@ -134,32 +144,43 @@
   scroll-snap-type: x mandatory;
 }
 
-.discoverCards .card {
-  width: 200px;
+/* Scrollbar douce */
+.discoverCards::-webkit-scrollbar { height: 8px; }
+.discoverCards::-webkit-scrollbar-track { background: transparent; }
+.discoverCards::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.12);
+  border-radius: 8px;
+}
+
+/* === CARTES === */
+.card {
+  flex: 0 0 180px; /* ✅ taille fixe pour garder une belle ligne horizontale */
   background: #fff;
   border-radius: 16px;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
   overflow: hidden;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   cursor: pointer;
-
-  /* Forcer disposition verticale (résout le conflit avec la règle .card globale) */
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  text-align: center; /* titre centré sous l'image */
+  text-align: center;
+  scroll-snap-align: center;
 }
 
-.discoverCards .card .cardImage {
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.cardImage {
   width: 100%;
-  height: 140px;
+  height: 160px;
   object-fit: cover;
   display: block;
-  border-top-left-radius: 16px;
-  border-top-right-radius: 16px;
 }
 
-.discoverCards .card h3 {
+.card h3 {
   font-size: 1.05rem;
   color: #333;
   font-weight: 600;
@@ -167,14 +188,79 @@
   margin: 0;
 }
 
+/* ============================= */
+/* 📱 RESPONSIVE DESIGN */
+/* ============================= */
 
-/* style optionnel pour masquer/adoucir la scrollbar */
-.discoverCards::-webkit-scrollbar { height: 8px; }
-.discoverCards::-webkit-scrollbar-track { background: transparent; }
-.discoverCards::-webkit-scrollbar-thumb {
-  background: rgba(0,0,0,0.12);
-  border-radius: 8px;
+/* === Tablette / Grand mobile (600–1023px) === */
+@media screen and (max-width: 1023px) and (min-width: 600px) {
+  .discoverSection {
+    padding: 50px 15px;
+  }
+
+  .discoverTitle {
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+  }
+
+  .discoverCards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    overflow-x: hidden;
+  }
+
+  .card {
+    flex: none;
+    width: 95%;
+    max-width: 450px;
+    margin: 0 auto;
+  }
+
+  .cardImage {
+    height: 150px;
+  }
+
+  .card h3 {
+    font-size: 1rem;
+  }
 }
+
+/* === Petit mobile (<600px) === */
+@media screen and (max-width: 599px) {
+  .discoverSection {
+    padding: 40px 10px;
+  }
+
+  .discoverTitle {
+    font-size: 1.6rem;
+    margin-bottom: 30px;
+  }
+
+  /* ✅ Une seule carte par ligne */
+  .discoverCards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    overflow-x: hidden;
+  }
+
+  .card {
+    flex: none;
+    width: 100%;
+    max-width: 90%;
+    margin: 0 auto;
+  }
+
+  .cardImage {
+    height: 120px;
+  }
+
+  .card h3 {
+    font-size: 0.95rem;
+  }
+}
+
 
 
 /* === SERVICES === */

@@ -10,6 +10,7 @@
   z-index: 1;
 }
 
+/* ===== TITRE ===== */
 .title {
   font-size: 2.2rem;
   font-weight: 700;
@@ -21,6 +22,7 @@
   color: #002b9b;
 }
 
+/* ===== CONTAINER ===== */
 .cardContainer {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -32,6 +34,7 @@
   margin: 0 auto;
 }
 
+/* ===== CARDS ===== */
 .card {
   background: #fff;
   border-radius: 16px;
@@ -60,29 +63,19 @@
   margin: 0;
 }
 
-/* === RESPONSIVE DESIGN === */
+/* ============================= */
+/* 📱 RESPONSIVE DESIGN */
+/* ============================= */
 
-/* 💻 Tablettes larges (≤ 1024px) */
-@media (max-width: 1024px) {
+/* === Grand mobile / Tablette portrait (≥600px & <1024px) === */
+@media screen and (max-width: 1023px) and (min-width: 600px) {
+  .discoverSection {
+    padding: 50px 15px;
+  }
+
   .title {
     font-size: 1.9rem;
-  }
-
-  .cardImage {
-    height: 150px;
-  }
-}
-
-/* 📱 Tablettes portrait (≤ 768px) */
-@media (max-width: 768px) {
-  .discoverSection {
-    padding: 40px 15px;
-    background-attachment: scroll;
-  }
-
-  .title {
-    font-size: 1.6rem;
-    margin-bottom: 35px;
+    margin-bottom: 40px;
   }
 
   .cardContainer {
@@ -91,7 +84,7 @@
   }
 
   .cardImage {
-    height: 130px;
+    height: 140px;
   }
 
   .card h3 {
@@ -99,32 +92,55 @@
   }
 }
 
-/* 📱 Smartphones (≤ 480px) */
-@media (max-width: 480px) {
+/* === Petit mobile (<600px) === */
+@media screen and (max-width: 599px) {
   .discoverSection {
-    padding: 30px 10px;
+    padding: 40px 10px;
+    background-attachment: scroll; /* évite le bug de fond fixe sur mobile */
   }
 
   .title {
-    font-size: 1.4rem;
-    margin-bottom: 25px;
+    font-size: 1.6rem;
+    margin-bottom: 30px;
   }
 
   .cardContainer {
-    grid-template-columns: 1fr; /* ✅ Une seule carte par ligne */
+    grid-template-columns: 1fr;
     gap: 20px;
   }
 
   .card {
-    width: 90%;
-    margin: 0 auto;
+    border-radius: 12px;
   }
 
   .cardImage {
-    height: 120px;
+    height: 130px;
   }
 
   .card h3 {
     font-size: 0.95rem;
+  }
+}
+
+/* === Desktop large (≥1024px) === */
+@media screen and (min-width: 1024px) {
+  .discoverSection {
+    padding: 80px 40px;
+  }
+
+  .title {
+    font-size: 2.4rem;
+  }
+
+  .cardContainer {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cardImage {
+    height: 180px;
+  }
+
+  .card h3 {
+    font-size: 1.2rem;
   }
 }
