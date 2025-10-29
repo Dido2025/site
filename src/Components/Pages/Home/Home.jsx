@@ -131,7 +131,7 @@ useEffect(() => {
             <div className={styles.overlay}></div>
             <div className={styles.textContainer}>
               <h1 className={styles.title}>{img.title}</h1>
-              <Link to="/services">
+              <Link to="#">
                 <button className={styles.btn}>{t("bookNow")}</button>
               </Link>
             </div>

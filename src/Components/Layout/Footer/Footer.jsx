@@ -125,7 +125,7 @@ const Footer = () => {
             <li><Link to="/services">{t("tourism")}</Link></li>
             <li><Link to="/decouverte">{t("discover")}</Link></li>
             <li><Link to="/about">{t("aboutUs")}</Link></li>
-            <li><Link to="/contact">{t("contact")}</Link></li>
+            <li><Link to="/contact">{t("contactUs")}</Link></li>
           </ul>
         </div>
 

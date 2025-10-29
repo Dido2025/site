@@ -40,7 +40,7 @@ const Car = () => {
       {/* === HERO HEADER === */}
     <header className={styles.hero}>
         <div className={styles.overlay}>
-          <h1>{t("carTitle")}</h1>
+          <h1>{t("carTitleS")}</h1>
           <p>{t("carSubtitle")}</p>
           <div className={styles.heroBtns}>
             <button>{t("luxuryCars")}</button>

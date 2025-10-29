@@ -32,6 +32,7 @@ i18n
 
           // SERVICES SECTION
           accommodationTitle: "Hébergements",
+          accommodationTitleS: "AKWABA / HÉBERGEMENTS",
           accommodationText:
             "Séjournez dans les meilleurs hôtels, maisons, villas ou appartements. Confort et hospitalité garantis !",
           flightTitle: "Réservation de vol",
@@ -74,7 +75,8 @@ i18n
 
           // page flight search
 
-          heroTitle: "AKWABA AFRICA / RÉSERVATION DE VOL",
+          heroTitle: "Réservation de vol",
+          heroTitleS: "AKWABA / RÉSERVATION DE VOL",
     heroText: "Découvrez les merveilles naturelles, culturelles et historiques du Togo, du Bénin et du Niger.",
     unesco: "Sites UNESCO",
     parks: "Parcs naturels",
@@ -104,7 +106,8 @@ i18n
 
     // accomodation page
 
-    "accommodationTitle": "AKWABA AFRICA / HÉBERGEMENTS",
+    "accommodationTitle": "Hébergements",
+    "accommodationTitleS": "AKWABA / HÉBERGEMENTS",
   "accommodationSubtitle": "Explorez les merveilles du Togo, Bénin, Niger, Burkina Faso et Côte d’Ivoire.",
   "unescoSites": "Sites UNESCO",
   "nationalParks": "Parcs Nationaux",
@@ -136,7 +139,8 @@ i18n
   // car rental page
 
   
-  "carTitle": "AKWABA AFRICA / LOCATION DE VOITURES",
+  "carTitle": "Location de voitures",
+  "carTitleS": " AKWABA / Location de voitures",
   "carSubtitle": "Voyagez librement à travers le Togo, le Bénin, la Côte d’Ivoire et plus encore.",
   "luxuryCars": "Voitures de luxe",
   "suvCars": "4x4 et SUV",
@@ -346,7 +350,7 @@ i18n
       en: {
         translation: {
           home: "Home",
-          flight: "Flight reservation",
+          flight: "Flight booking",
           accommodation: "Accommodation",
           car: "Car rental",
           tourism: "Tourism",
@@ -403,7 +407,8 @@ i18n
           offices: "Our offices",
 
           // page flight search
-          heroTitle: "AKWABA AFRICA / FLIGHT BOOKING",
+           "heroTitle": "Flight Booking",
+    "heroTitleS": "AKWABA / FLIGHT BOOKING",
     heroText: "Discover the natural, cultural, and historical wonders of Togo, Benin, and Niger.",
     unesco: "UNESCO Sites",
     parks: "Nature Parks",
@@ -433,7 +438,8 @@ i18n
 
     // accomodation page
 
-     "accommodationTitle": "AKWABA AFRICA / ACCOMMODATIONS",
+   "accommodationTitle": "Accommodations",
+    "accommodationTitleS": "AKWABA / ACCOMMODATIONS",
   "accommodationSubtitle": "Explore the wonders of Togo, Benin, Niger, Burkina Faso and Côte d’Ivoire.",
   "unescoSites": "UNESCO Sites",
   "nationalParks": "National Parks",
@@ -463,7 +469,8 @@ i18n
   "bookBtn": "Book",
 
   // car rental page
-  "carTitle": "AKWABA AFRICA / CAR RENTALS",
+  "carTitle": "Car Rental",
+    "carTitleS": "AKWABA / CAR RENTAL",
   "carSubtitle": "Travel freely across Togo, Benin, Côte d’Ivoire and beyond.",
   "luxuryCars": "Luxury Cars",
   "suvCars": "4x4 & SUV",
@@ -692,7 +699,8 @@ i18n
 
           discover: "探索",
 
-          accommodationTitle: "住宿",
+          "accommodationTitle": "住宿",
+    "accommodationTitleS": "AKWABA / 住宿",
           accommodationText: "入住最好的酒店、公寓或别墅。舒适与热情保证！",
           flightTitle: "航班预订",
           flightText: "通过 Akwaba Africa 轻松预订航班，享受最佳价格。",
@@ -725,7 +733,9 @@ i18n
           offices: "我们的办事处",
 
           // page flight search
-          heroTitle: "AKWABA AFRICA / 机票预订",
+          
+    "heroTitle": "航班预订",
+    "heroTitleS": "AKWABA / 航班预订",
     heroText: "探索多哥、贝宁和尼日尔的自然、文化和历史奇观。",
     unesco: "联合国教科文组织遗址",
     parks: "自然公园",
@@ -755,6 +765,7 @@ i18n
 
     // accomodation page
      "accommodationTitle": "AKWABA AFRICA / 住宿",
+    "accommodationTitleS": "AKWABA / 住宿",
   "accommodationSubtitle": "探索多哥、贝宁、尼日尔、布基纳法索和科特迪瓦的奇观。",
   "unescoSites": "联合国教科文组织遗址",
   "nationalParks": "国家公园",
@@ -785,7 +796,8 @@ i18n
 
   // car rental page
 
-  "carTitle": "AKWABA AFRICA / 汽车租赁",
+  "carTitle": "汽车租赁",
+    "carTitleS": "AKWABA / 汽车租赁",
   "carSubtitle": "自由畅游多哥、贝宁、科特迪瓦及更多目的地。",
   "luxuryCars": "豪华车",
   "suvCars": "4x4 和 SUV",
@@ -1015,7 +1027,8 @@ i18n
 
           discover: "Descubrir",
 
-          accommodationTitle: "Alojamientos",
+         "accommodationTitle": "Alojamientos",
+    "accommodationTitleS": "AKWABA / ALOJAMIENTOS",
           accommodationText:
             "Alójate en los mejores hoteles, casas, villas o apartamentos. ¡Comodidad y hospitalidad garantizadas!",
           flightTitle: "Reserva de vuelo",
@@ -1055,7 +1068,8 @@ i18n
           followUs: "Síguenos",
           offices: "Nuestras oficinas",
 
-          heroTitle: "AKWABA AFRICA / RESERVA DE VUELOS",
+    heroTitle: "Reserva de vuelo",
+    heroTitleS: "AKWABA / RESERVA DE VUELO",
     heroText: "Descubre las maravillas naturales, culturales e históricas de Togo, Benín y Níger.",
     unesco: "Sitios UNESCO",
     parks: "Parques naturales",
@@ -1084,7 +1098,8 @@ i18n
     next: "Siguiente",
 
     //accomodation page
-    "accommodationTitle": "AKWABA AFRICA / ALOJAMIENTOS",
+    "accommodationTitle": "ALOJAMIENTOS",
+    "accommodationTitles": "AKWABA AFRICA / ALOJAMIENTOS",
   "accommodationSubtitle": "Explora las maravillas de Togo, Benín, Níger, Burkina Faso y Costa de Marfil.",
   "unescoSites": "Sitios UNESCO",
   "nationalParks": "Parques Nacionales",
@@ -1114,7 +1129,8 @@ i18n
   "bookBtn": "Reservar",
 
   // car rental page
-  "carTitle": "AKWABA AFRICA / ALQUILER DE COCHES",
+  "carTitle": "Alquiler de coches",
+  "carTitleS": "AKWABA / ALQUILER DE COCHES",
   "carSubtitle": "Viaja libremente por Togo, Benín, Costa de Marfil y más.",
   "luxuryCars": "Coches de lujo",
   "suvCars": "4x4 y SUV",

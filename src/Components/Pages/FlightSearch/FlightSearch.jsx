@@ -8,11 +8,12 @@ const FlightSearch = () => {
   // ------------------ Données simulées ------------------
   const allFlights = [
     { id: 1, company: "Air Côte d'Ivoire", rating: 4.2, depart: "08:30", arrive: "14:45", duration: "6h 15m", price: 450, type: "Direct", class: "Économique" },
-    { id: 2, company: "Air France", rating: 4.5, depart: "10:15", arrive: "17:30", duration: "7h 15m", price: 520, type: "1 escale", class: "Économique" },
+    { id: 2, company: "Asky airlines", rating: 4.5, depart: "10:15", arrive: "17:30", duration: "7h 15m", price: 520, type: "1 escale", class: "Économique" },
     { id: 3, company: "Ethiopian Airlines", rating: 4.0, depart: "23:45", arrive: "12:30 +1", duration: "12h 45m", price: 380, type: "1 escale", class: "Premium Économique" },
     { id: 4, company: "Air Côte d'Ivoire", rating: 3.8, depart: "15:20", arrive: "06:35 +1", duration: "15h 15m", price: 320, type: "2 escales", class: "Affaires" },
     { id: 5, company: "Turkish Airlines", rating: 4.3, depart: "18:50", arrive: "08:25 +1", duration: "13h 35m", price: 410, type: "1 escale", class: "Économique" },
     { id: 6, company: "Brussels Airlines", rating: 4.0, depart: "06:10", arrive: "14:20", duration: "8h 10m", price: 460, type: "1 escale", class: "Première classe" },
+    { id: 2, company: "Air France", rating: 4.5, depart: "10:15", arrive: "17:30", duration: "7h 15m", price: 520, type: "1 escale", class: "Économique" },
   ];
 
   // ------------------ États du formulaire ------------------
@@ -40,7 +41,7 @@ const FlightSearch = () => {
       {/* === HERO === */}
       <header className={styles.hero}>
         <div className={styles.overlay}>
-          <h1>{t("heroTitle")}</h1>
+          <h1>{t("heroTitleS")}</h1>
           <p>{t("heroText")}</p>
 
           <div className={styles.heroBtns}>

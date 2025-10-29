@@ -176,7 +176,7 @@ const Accomodation = () => {
       {/* === HERO HEADER === */}
       <header className={styles.hero}>
         <div className={styles.overlay}>
-          <h1>{t("accommodationTitle")}</h1>
+          <h1>{t("accommodationTitleS")}</h1>
           <p>{t("accommodationSubtitle")}</p>
           <div className={styles.heroBtns}>
             <button>{t("unescoSites")}</button>
