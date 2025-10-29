@@ -204,10 +204,10 @@
   }
 
   .discoverCards {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 30px;
-    overflow-x: hidden;
+    justify-content: flex-start;
+    /* grid-template-columns: 1fr;*/
+    gap: 20px;
+    /* overflow-x: hidden; */
   }
 
   .card {
@@ -224,6 +224,12 @@
   .card h3 {
     font-size: 1rem;
   }
+
+  .discoverCards .card {
+    flex: 0 0 48%;                /* deux cartes visibles côte à côte */
+    max-width: 48%;
+    min-width: 300px;
+  }
 }
 
 /* === Petit mobile (<600px) === */
@@ -238,12 +244,21 @@
   }
 
   /* ✅ Une seule carte par ligne */
-  .discoverCards {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-    overflow-x: hidden;
+   .discoverCards {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 12px;
+    overflow-x: auto;               /* permet le scroll horizontal si nécessaire */
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;   /* optionnel, pour "snap" */
   }
+
+  .discoverCards .card {
+    flex: 0 0 85%;
+    max-width: 85%;
+    min-width: 280px;
+  }
+
 
   .card {
     flex: none;
