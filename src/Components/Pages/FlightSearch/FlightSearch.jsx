@@ -5,15 +5,16 @@ import { useTranslation } from "react-i18next";
 
 const FlightSearch = () => {
   const { t } = useTranslation();
+
   // ------------------ Données simulées ------------------
   const allFlights = [
-    { id: 1, company: "Air Côte d'Ivoire", rating: 4.2, depart: "08:30", arrive: "14:45", duration: "6h 15m", price: 450, type: "Direct", class: "Économique" },
-    { id: 2, company: "Asky airlines", rating: 4.5, depart: "10:15", arrive: "17:30", duration: "7h 15m", price: 520, type: "1 escale", class: "Économique" },
-    { id: 3, company: "Ethiopian Airlines", rating: 4.0, depart: "23:45", arrive: "12:30 +1", duration: "12h 45m", price: 380, type: "1 escale", class: "Premium Économique" },
-    { id: 4, company: "Air Côte d'Ivoire", rating: 3.8, depart: "15:20", arrive: "06:35 +1", duration: "15h 15m", price: 320, type: "2 escales", class: "Affaires" },
-    { id: 5, company: "Turkish Airlines", rating: 4.3, depart: "18:50", arrive: "08:25 +1", duration: "13h 35m", price: 410, type: "1 escale", class: "Économique" },
-    { id: 6, company: "Brussels Airlines", rating: 4.0, depart: "06:10", arrive: "14:20", duration: "8h 10m", price: 460, type: "1 escale", class: "Première classe" },
-    { id: 2, company: "Air France", rating: 4.5, depart: "10:15", arrive: "17:30", duration: "7h 15m", price: 520, type: "1 escale", class: "Économique" },
+    { id: 1, company: "Air Côte d'Ivoire", rating: 4.2, depart: "08:30", arrive: "14:45", duration: "6h 15m", type: "Direct", class: "Économique" },
+    { id: 2, company: "Asky airlines", rating: 4.5, depart: "10:15", arrive: "17:30", duration: "7h 15m", type: "1 escale", class: "Économique" },
+    { id: 3, company: "Ethiopian Airlines", rating: 4.0, depart: "23:45", arrive: "12:30 +1", duration: "12h 45m", type: "1 escale", class: "Premium Économique" },
+    { id: 4, company: "Air Côte d'Ivoire", rating: 3.8, depart: "15:20", arrive: "06:35 +1", duration: "15h 15m", type: "2 escales", class: "Affaires" },
+    { id: 5, company: "Turkish Airlines", rating: 4.3, depart: "18:50", arrive: "08:25 +1", duration: "13h 35m", type: "1 escale", class: "Économique" },
+    { id: 6, company: "Brussels Airlines", rating: 4.0, depart: "06:10", arrive: "14:20", duration: "8h 10m", type: "1 escale", class: "Première classe" },
+    { id: 7, company: "Air France", rating: 4.5, depart: "10:15", arrive: "17:30", duration: "7h 15m", type: "1 escale", class: "Économique" },
   ];
 
   // ------------------ États du formulaire ------------------
@@ -45,7 +46,7 @@ const FlightSearch = () => {
           <p>{t("heroText")}</p>
 
           <div className={styles.heroBtns}>
-             <button>{t("unesco")}</button>
+            <button>{t("unesco")}</button>
             <button>{t("parks")}</button>
             <button>{t("beaches")}</button>
           </div>
@@ -167,7 +168,7 @@ const FlightSearch = () => {
           <button className={styles.searchBtn}>{t("searchFlights")}</button>
 
           {/* === Filtres === */}
-           <div className={styles.filters}>
+          <div className={styles.filters}>
             <h3>
               <FaFilter /> {t("filters")}
             </h3>
@@ -182,32 +183,20 @@ const FlightSearch = () => {
             </label>
           </div>
 
-          {/* === Destinations populaires === */}
-  <div className={styles.popular}>
+          {/* === Destinations populaires (sans prix) === */}
+          <div className={styles.popular}>
             <h3>{t("popular")}</h3>
             <ul>
-              <li>
-                <a href="#">Paris</a>
-                <span>{t("from")} 450€</span>
-              </li>
-              <li>
-                <a href="#">Londres</a>
-                <span>{t("from")} 520€</span>
-              </li>
-              <li>
-                <a href="#">New York</a>
-                <span>{t("from")} 780€</span>
-              </li>
-              <li>
-                <a href="#">Casablanca</a>
-                <span>{t("from")} 280€</span>
-              </li>
+              <li><a href="#">Paris</a></li>
+              <li><a href="#">Londres</a></li>
+              <li><a href="#">New York</a></li>
+              <li><a href="#">Casablanca</a></li>
             </ul>
           </div>
         </aside>
 
         {/* ==================== RESULTATS ==================== */}
-       <section className={styles.results}>
+        <section className={styles.results}>
           <h2>{t("results")}</h2>
 
           {currentFlights.map((flight) => (
@@ -232,14 +221,13 @@ const FlightSearch = () => {
                 <FaWifi /> <FaUtensils /> <span>{flight.class}</span>
               </div>
               <div className={styles.price}>
-                <h3>{flight.price}€</h3>
                 <button>{t("book")}</button>
               </div>
             </div>
           ))}
 
           {/* ==================== PAGINATION ==================== */}
-         <div className={styles.pagination}>
+          <div className={styles.pagination}>
             <button
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}

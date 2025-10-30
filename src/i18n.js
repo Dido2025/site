@@ -60,7 +60,7 @@ i18n
           // FOOTER
           aboutUs: "À propos de nous",
           aboutText:
-            "Akwaba Africa est votre passerelle vers l’Afrique. Nous vous aidons à réserver vos vols, hébergements, locations de voiture et circuits touristiques en toute simplicité.",
+            "Akwaba Africa, plateforme 100 % africaine du GROUPE ISD AFRIK, met à votre portée le meilleur du tourisme africain. Réservez hôtels, vols et circuits en toute confiance ,simple, rapide et sécurisé.",
           quickLinks: "Liens rapides",
           terms: "Conditions d'utilisation",
           privacy: "Politique de confidentialité",

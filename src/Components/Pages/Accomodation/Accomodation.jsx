@@ -261,7 +261,7 @@ const Accomodation = () => {
           <div className={styles.filters}>
            
             <h3>{t("filters")}</h3>
-            <label>{t("pricePerNight")}</label>
+            {/*<label>{t("pricePerNight")}</label>
             <input
               type="range"
               min="0"
@@ -269,10 +269,10 @@ const Accomodation = () => {
               value={prixMax}
               onChange={(e) => setPrixMax(e.target.value)}
             />
-            <div className={styles.rangeValues}>
+             <div className={styles.rangeValues}>
               <span>0€</span>
               <span>500€</span>
-            </div>
+            </div> */}
 
             <h4>{t("amenities")}</h4>
             <div className={styles.options}>
