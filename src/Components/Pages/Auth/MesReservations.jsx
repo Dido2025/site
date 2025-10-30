@@ -1,6 +1,11 @@
 import React, { useState } from "react";
 import styles from "./MesReservations.module.css";
 import { useTranslation } from "react-i18next";
+import img1 from "../../../Assets/azalaihotel.jpeg";
+import img2 from "../../../Assets/reservation_de_vol2.jpg";
+import img3 from "../../../Assets/Site_Amazone.jpg";
+import img4 from "../../../Assets/car1.jpg";
+
 
 const MesReservations = () => {
   const { t } = useTranslation();
@@ -9,9 +14,9 @@ const MesReservations = () => {
   const reservations = [
     {
       id: 1,
-      image: "https://images.unsplash.com/photo-1576678927484-cc907957088c",
-      titre: "Hôtel Ivoire Palace",
-      lieu: "Abidjan, Côte d'Ivoire",
+      image: img1,
+      titre: "AZALAI Hôtel",
+      lieu: "Lomé, Togo",
       reference: "AKW-H001",
       dateDebut: "15/03/2024",
       dateFin: "20/03/2024",
@@ -21,9 +26,9 @@ const MesReservations = () => {
     },
     {
       id: 2,
-      image: "https://images.unsplash.com/photo-1583508915901-b5f84c1dcde1",
-      titre: "Vol Accra - Dakar",
-      lieu: "Dakar, Sénégal",
+      image: img2,
+      titre: "Vol Turquie - Benin",
+      lieu: "Cotonou, Benin",
       reference: "AKW-V002",
       dateDebut: "10/04/2024",
       prix: "420 000 CFA",
@@ -32,9 +37,9 @@ const MesReservations = () => {
     },
     {
       id: 3,
-      image: "https://images.unsplash.com/photo-1503264116251-35a269479413",
-      titre: "Circuit Découverte du Mali",
-      lieu: "Bamako, Mali",
+      image: img3,
+      titre: "Circuit Découverte du Bénin",
+      lieu: "Cotonou, Benin",
       reference: "AKW-C003",
       dateDebut: "05/05/2024",
       dateFin: "12/05/2024",
@@ -44,9 +49,9 @@ const MesReservations = () => {
     },
     {
       id: 4,
-      image: "https://images.unsplash.com/photo-1605559424843-9e4c18a7c84c",
+      image: img4,
       titre: "Emplacement Toyota Camry",
-      lieu: "Lagos, Nigéria",
+      lieu: "Cotonou, Benin",
       reference: "AKW-L004",
       dateDebut: "25/03/2024",
       dateFin: "30/03/2024",
@@ -116,9 +121,9 @@ const MesReservations = () => {
                 <p>
   <strong>{t("reservations.labels.reference")} :</strong> {res.reference}
 </p>
-<p>
+{/* <p>
   <strong>{t("reservations.labels.totalPrice")} :</strong> {res.prix}
-</p>
+</p> */}
 <p>
   <strong>{t("reservations.labels.startDate")} :</strong> {res.dateDebut}
 </p>
