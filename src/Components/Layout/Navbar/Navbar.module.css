@@ -35,7 +35,7 @@
 .alertText {
   display: inline-block;
   white-space: nowrap;
-  animation: scrollText 15s linear infinite;
+  /*animation: scrollText 15s linear infinite;*/
 }
 
 /* Animation du défilement du texte */
@@ -76,6 +76,10 @@
   background: #fff;
   border-bottom: 2px solid var(--primary-blue);
   height: 65px; /* hauteur réduite pour équilibrer avec la navbar bleue */
+}
+
+.countryname{
+  color: var(--primary-blue);
 }
 
 .logoContainer {
@@ -209,7 +213,7 @@
   }
 
   .topBar {
-    flex-direction: column;
+    flex-direction: column-reverse;
     gap: 0.4rem;
     height: auto;
     padding: 0.5rem 1rem;
@@ -571,9 +575,9 @@
   }
 
   .topBar {
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     gap: 0.6rem;
     height: auto;
   }
@@ -632,6 +636,12 @@
 
 /* === RESPONSIVITÉ MOBILE (jusqu’à 600px) === */
 @media (max-width: 600px) {
+  .alertText {
+  display: inline-block;
+  white-space: nowrap;
+  animation: scrollText 15s linear infinite;
+}
+
   .navbarContainer {
     box-shadow: 0 2px 4px var(--shadow);
   }
@@ -642,7 +652,7 @@
   }
 
   .topBar {
-    flex-direction: column;
+    flex-direction: row;
     text-align: center;
     gap: 0.4rem;
     padding: 0.5rem 0.8rem;
@@ -744,19 +754,30 @@
 .menuToggle {
   display: none;
   font-size: 1.8rem;
-  background: none;
+  background: var(--primary-blue);
   border: none;
-  color: var(--primary-blue);
+  color: var(--yellow);
   cursor: pointer;
   transition: transform 0.3s ease;
+  margin-left: -20px;
+  margin-top: -15px;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 
-.menuToggle:hover {
+/* .menuToggle:hover {
   transform: scale(1.15);
-}
+} */
 
 /* Version mobile */
 @media (max-width: 900px) {
+
+  .alertText {
+  display: inline-block;
+  white-space: nowrap;
+  animation: scrollText 15s linear infinite;
+}
+
   .menuToggle {
     display: block;
     position: absolute;
@@ -768,7 +789,7 @@
 
   .navbar {
     position: fixed;
-    top: 5rem;
+    top: -5rem;
     left: -100%;
     right: auto;
     height: calc(100vh - 5.2rem);
@@ -835,35 +856,43 @@
 
 
   .navbar {
-    top: 5.6rem; /* un peu plus d'espace si en mobile très petit */
-    height: calc(100vh - 5.6rem);
-    width: 86%;
-    padding: 1.2rem 1rem 2rem;
+    top: 0; /* un peu plus d'espace si en mobile très petit */
+    height: calc(100vh - 4.8rem);
+    padding-top: 0.1rem;
+    padding-left: 1rem;
+    padding-bottom: -0.1rem;
+    width: 36%;
+    
   }
 
   .dropdownMenu {
     width: 90%;
     left: 5%;
     right: 5%;
-    bottom: auto;
-    top: 45px; /* ✅ assure que le menu descend juste sous l’icône */
+    bottom: auto  ;
+    top: 5px; /* ✅ assure que le menu descend juste sous l’icône */
     max-height: 60vh; /* ✅ limite la hauteur à 60% de la fenêtre */
     overflow-y: auto; /* ✅ permet le défilement si le contenu dépasse */
-    padding: 0.6rem 0;
+    /* padding: 0.6rem 0; */
     z-index: 2000;
   }
 
   .dropdownItem {
     font-size: 0.9rem;
-    padding: 0.8rem 1rem;
+    /* padding: 0.8rem 1rem; */
+  }
+
+  .topBar {
+    display: flex;
   }
 
   .navbarOpen { left: 0; }
   .navbarClosed { left: -100%; }
 
   .navLinks {
-    gap: 1rem;
+    margin-top : -265px;
     width: 100%;
+
   }
 
   .langButton,

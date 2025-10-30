@@ -26,7 +26,7 @@ const contacts = [
     country: "Bénin",
     flag: "https://flagcdn.com/w40/bj.png",
     city: "Cotonou",
-    phone: "(+229) 65 23 89 21",
+    phone: "(+229) 01 65 23 89 21",
     email: "info.bj@groupeisdafrik.com",
   },
   {

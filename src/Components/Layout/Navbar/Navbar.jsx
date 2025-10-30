@@ -69,11 +69,11 @@ const Navbar = () => {
 
   return (
     <header className={styles.navbarContainer}>
-      {/* ====== BARRE D’ALERTE ====== */}
+      {/* ====== BARRE D’ALERTE akwabaafrica2025@gmail.com ====== */}
       <div className={styles.alertBar}>
         <p className={styles.alertText}>
-          Akwaba Africa est actuellement en construction. Merci de votre
-          patience ! (+228) 70738319 / akwabaafrica2025@gmail.com
+          Akwaba Africa est actuellement en construction. Merci de votre 
+          patience ! (+228) 70738319 / (+229) 0165238921 / info@akwaba-africa.com
         </p>
       </div>
 
@@ -102,12 +102,13 @@ const Navbar = () => {
               className={styles.countryButton}
               onClick={() => setShowCountryDropdown((s) => !s)}
             >
+              
               <img
                 src={selectedCountry.flag}
                 alt={selectedCountry.name}
                 className={styles.countryFlag}
               />
-              <span>{selectedCountry.name}</span>
+              <span className={styles.countryname}>{selectedCountry.name}</span>
             </button>
 
             {showCountryDropdown && (
@@ -200,28 +201,28 @@ const Navbar = () => {
                   className={styles.dropdownItem}
                   onClick={() => setShowUserMenu(false)}
                 >
-                  👤 Profil
+                  Profil
                 </NavLink>
                 <NavLink
                   to="/mes-reservations"
                   className={styles.dropdownItem}
                   onClick={() => setShowUserMenu(false)}
                 >
-                  📖 Mes réservations
+                  Mes réservations
                 </NavLink>
                 <NavLink
                   to="/login"
                   className={styles.dropdownItem}
                   onClick={() => setShowUserMenu(false)}
                 >
-                  🔐 Connexion
+                  Connexion
                 </NavLink>
                 <NavLink
                   to="/signup"
                   className={styles.dropdownItem}
                   onClick={() => setShowUserMenu(false)}
                 >
-                  📝 Inscription
+                  Inscription
                 </NavLink>
               </div>
             )}

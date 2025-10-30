@@ -21,29 +21,13 @@ import imgHebergement from "../../../Assets/image_8.jpg";
 const Home = () => {
   const { t } = useTranslation();
   const [currentIndex, setCurrentIndex] = useState(0);
+  // Récupère le tableau traduit depuis i18next
+const carouselText = t("carouselText", { returnObjects: true });
 
   useEffect(() => {
     AOS.init({ duration: 1000 });
   }, []);
 
-  const carouselText = [
-  {
-    title: "Les plages paradisiaques",
-    desc: "Détendez-vous sur les plages de sable blanc de Zanzibar ou des Seychelles. Profitez du soleil, des eaux turquoise et des couchers de soleil inoubliables.",
-  },
-  {
-    title: "Les montagnes majestueuses",
-    desc: "Découvrez les sommets de l’Atlas ou du Kilimandjaro, idéaux pour les amateurs de randonnées et d’expériences en pleine nature.",
-  },
-  {
-    title: "Les villes culturelles",
-    desc: "Plongez dans l’ambiance vibrante de Marrakech, Dakar ou Accra. Des marchés colorés, une gastronomie raffinée et des traditions riches.",
-  },
-  {
-    title: "Les déserts et savanes",
-    desc: "Partez en safari à la découverte des animaux emblématiques ou vivez la magie d’une nuit dans le désert sous un ciel étoilé.",
-  },
-];
 const destinations = [
   {
     img: img1,

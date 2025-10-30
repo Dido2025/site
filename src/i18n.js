@@ -27,6 +27,25 @@ i18n
           hero6: "Voyagez au cœur de l’Afrique authentique. Des destinations de rêve, des expériences inoubliables, une organisation sur mesure. Akwaba Africa, l’art de voyager autrement ",
           bookNow: "Réserver maintenant",
 
+          // carroussel 
+          "carouselText": [
+  {
+    "title": "Les plages paradisiaques",
+    "desc": "Détendez-vous sur les plages de sable blanc de Zanzibar ou des Seychelles. Profitez du soleil, des eaux turquoise et des couchers de soleil inoubliables."
+  },
+  {
+    "title": "Les montagnes majestueuses",
+    "desc": "Découvrez les sommets de l’Atlas ou du Kilimandjaro, idéaux pour les amateurs de randonnées et d’expériences en pleine nature."
+  },
+  {
+    "title": "Les villes culturelles",
+    "desc": "Plongez dans l’ambiance vibrante de Marrakech, Dakar ou Accra. Des marchés colorés, une gastronomie raffinée et des traditions riches."
+  },
+  {
+    "title": "Les déserts et savanes",
+    "desc": "Partez en safari à la découverte des animaux emblématiques ou vivez la magie d’une nuit dans le désert sous un ciel étoilé."
+  }
+],
           // DISCOVER SECTION
           discover: "Découvrez",
 
@@ -365,6 +384,26 @@ i18n
           hero6: "Book your next trip to Africa",
           bookNow: "Book Now",
 
+          // carroussel
+          "carouselText": [
+    {
+      title: "Paradise Beaches",
+      desc: "Relax on the white sand beaches of Zanzibar or the Seychelles. Enjoy the sun, turquoise waters, and unforgettable sunsets.",
+    },
+    {
+      title: "Majestic Mountains",
+      desc: "Discover the peaks of the Atlas or Kilimanjaro, perfect for hiking enthusiasts and lovers of outdoor adventures.",
+    },
+    {
+      title: "Cultural Cities",
+      desc: "Immerse yourself in the vibrant atmosphere of Marrakech, Dakar, or Accra. Colorful markets, refined cuisine, and rich traditions await you.",
+    },
+    {
+      title: "Deserts and Savannas",
+      desc: "Go on a safari to discover iconic animals or experience the magic of a night in the desert under a starry sky.",
+    },
+  ],
+
           discover: "Discover",
 
           accommodationTitle: "Accommodations",
@@ -392,8 +431,7 @@ i18n
             "Discover our most beautiful destinations around the world. Whether you're a fan of exotic beaches, mountain adventures, urban cultures, or desert explorations, we have the perfect trip for you.",
 
           aboutUs: "About us",
-          aboutText:
-            "Akwaba Africa is your gateway to Africa. We help you book flights, accommodations, car rentals, and tourist circuits with ease.",
+          "aboutText": "Akwaba Africa, a 100% African platform of the ISD AFRIK GROUP, brings you the best of African tourism. Book hotels, flights, and tours with confidence, simple, fast, and secure.",
           quickLinks: "Quick Links",
           terms: "Terms of Use",
           privacy: "Privacy Policy",
@@ -696,7 +734,25 @@ i18n
           hero5: "Akwaba Africa：您的旅程，我们的热情！",
           hero6: "立即预订您的非洲之旅",
           bookNow: "立即预订",
-
+          // carroussel
+          "carouselText":  [
+    {
+      title: "天堂般的海滩",
+      desc: "在桑给巴尔或塞舌尔的白色沙滩上放松身心。享受阳光、碧蓝的海水和难忘的日落。",
+    },
+    {
+      title: "雄伟的山脉",
+      desc: "探索阿特拉斯山或乞力马扎罗山的山峰，非常适合徒步旅行者和热爱大自然的人。",
+    },
+    {
+      title: "文化名城",
+      desc: "沉浸在马拉喀什、达喀尔或阿克拉的活力氛围中。多彩的集市、精致的美食和丰富的传统等着你。",
+    },
+    {
+      title: "沙漠与草原",
+      desc: "踏上狩猎之旅，探索标志性的动物，或在星空下体验沙漠之夜的神奇魅力。",
+    },
+  ],
           discover: "探索",
 
           "accommodationTitle": "住宿",
@@ -719,8 +775,7 @@ i18n
 
 
           aboutUs: "关于我们",
-          aboutText:
-            "Akwaba Africa 是您通往非洲的门户。我们帮助您轻松预订航班、住宿、租车和旅游线路。",
+          "aboutText": "Akwaba Africa 是 ISD AFRIK 集团旗下的 100% 非洲平台，为您呈现非洲旅游的最佳体验。放心预订酒店、航班和旅行线路 简单、快捷且安全。",
           quickLinks: "快速链接",
           terms: "使用条款",
           privacy: "隐私政策",
@@ -1027,6 +1082,27 @@ i18n
 
           discover: "Descubrir",
 
+          // carroussel
+          carouselText:  [
+    {
+      title: "Playas paradisíacas",
+      desc: "Relájate en las playas de arena blanca de Zanzíbar o Seychelles. Disfruta del sol, las aguas turquesas y las puestas de sol inolvidables.",
+    },
+    {
+      title: "Montañas majestuosas",
+      desc: "Descubre las cumbres del Atlas o del Kilimanjaro, ideales para los amantes del senderismo y las experiencias al aire libre.",
+    },
+    {
+      title: "Ciudades culturales",
+      desc: "Sumérgete en el ambiente vibrante de Marrakech, Dakar o Accra. Mercados coloridos, gastronomía refinada y ricas tradiciones te esperan.",
+    },
+    {
+      title: "Desiertos y sabanas",
+      desc: "Embárcate en un safari para descubrir animales emblemáticos o vive la magia de una noche en el desierto bajo un cielo estrellado.",
+    },
+  ],
+
+
          "accommodationTitle": "Alojamientos",
     "accommodationTitleS": "AKWABA / ALOJAMIENTOS",
           accommodationText:
@@ -1054,8 +1130,7 @@ i18n
 
 
           aboutUs: "Sobre nosotros",
-          aboutText:
-            "Akwaba Africa es tu puerta de entrada a África. Te ayudamos a reservar vuelos, alojamientos, alquileres de coches y circuitos turísticos fácilmente.",
+         "aboutText": "Akwaba Africa, una plataforma 100 % africana del GRUPO ISD AFRIK, pone a tu alcance lo mejor del turismo africano. Reserva hoteles, vuelos y circuitos con total confianza: simple, rápido y seguro.",
           quickLinks: "Enlaces rápidos",
           terms: "Términos de uso",
           privacy: "Política de privacidad",

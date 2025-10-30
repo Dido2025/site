@@ -87,8 +87,8 @@ const Car = () => {
           </div>
 
           <div className={styles.filters}>
-            <h3>{t("filters")}</h3>
-            {/* <label>{t("pricePerDay")}</label>
+            {/*<h3>{t("filters")}</h3>
+             <label>{t("pricePerDay")}</label>
             <input
               type="range"
               min="0"
