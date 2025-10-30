@@ -564,7 +564,7 @@
 }
 
 /* === RESPONSIVITÉ TABLETTE (entre 600px et 900px) === */
-@media (max-width: 900px) and (min-width: 601px) {
+@media (max-width: 1024px) and (min-width: 601px) {
   .navbarContainer {
     box-shadow: 0 2px 6px var(--shadow);
   }
@@ -617,6 +617,20 @@
 
   .userIcon {
     font-size: 1.6rem;
+  }
+  .dropdownMenu {
+    left: 6rem;
+    transform: translateX(-50%); /* centre le menu sous l’icône */
+    right: auto; /* neutralise le right:0 */
+    width: 200px; /* un peu plus large pour le confort */
+    background-color: var(--white);
+    border: 1px solid var(--shadow);
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 8px var(--shadow);
+    color: var(--yellow);
+    padding: 0.5rem 0;
+    z-index: 9999;
+    width: 180px;
   }
 
   .authButtons {
