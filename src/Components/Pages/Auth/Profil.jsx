@@ -11,7 +11,7 @@ const Profil = () => {
   const user = {
     prenom: "Kofi",
     nom: "Mensah",
-    email: "kofi.mensah@email.com",
+    email: "kofi.mensa@email.com",
     telephone: "+233 24 123 4567",
     dateNaissance: "15/05/1990",
     nationalite: "Ghana",

@@ -24,6 +24,7 @@ const MesReservations = () => {
       statut: "confirmed",
       type: "hébergement",
     },
+    
     {
       id: 2,
       image: img2,
