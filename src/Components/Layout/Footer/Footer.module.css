@@ -1,9 +1,12 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
 .footer {
   position: relative;
   background: linear-gradient(135deg, #00172e, #003366);
   color: #fff;
   padding: 35px 7% 20px; /* 🔽 Footer encore plus bas */
   overflow: hidden;
+  font-family: "Poppins", sans-serif;
 }
 
 /* --- Effet de fond --- */
@@ -105,14 +108,14 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 15px; /* 🔽 Moins d’espace vertical */
   justify-items: center;
-  margin-top: 5px;
+  margin-top: 2px;
 }
 
 .paysCard {
   background: rgba(255, 255, 255, 0.05);
   border-radius: 8px;
   padding: 8px 12px;
-  width: 130px;
+  width: 160px;
   text-align: center;
   transition: transform 0.3s ease;
 }

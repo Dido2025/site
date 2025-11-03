@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
 :root {
   --primary-blue: #003366; /* bleu unifié du logo et navbar */
   --text: #0f1724;
@@ -15,6 +16,7 @@
   z-index: 1000;
   background: var(--white);
   box-shadow: 0 3px 8px var(--shadow);
+  font-family: "Poppins", sans-serif;
 }
 
 /* ===== BARRE D’ALERTE (SITE EN CONSTRUCTION) ===== */
@@ -29,6 +31,7 @@
   padding: 0.4rem 0;
   position: relative;
   overflow: hidden;
+  font-family: "Poppins", sans-serif;
 }
 
 /* Texte qui défile horizontalement */
@@ -76,6 +79,7 @@
   background: #fff;
   border-bottom: 2px solid var(--primary-blue);
   height: 65px; /* hauteur réduite pour équilibrer avec la navbar bleue */
+  font-family: "Poppins", sans-serif;
 }
 
 .countryname{
@@ -137,11 +141,11 @@
   height: 45px;
   display: flex;
   justify-content: center;
-  align-items: center;
   background: linear-gradient(135deg, #00172e, #003366);
   padding: 0.7rem 1rem;
   gap: 2.2rem;
   transition: all 0.3s ease;
+  font-family: "Poppins", sans-serif;
 }
 
 /* ===== LIENS ===== */
@@ -345,6 +349,8 @@
 .navLinks {
   display: flex;
   align-items: center;
+  text-align: center;
+  justify-content: center;
   gap: 2.2rem;
   flex-wrap: wrap;
   flex: 1;

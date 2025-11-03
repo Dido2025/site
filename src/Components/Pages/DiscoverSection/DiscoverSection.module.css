@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
 .discoverSection {
   text-align: center;
   padding: 60px 20px;
@@ -8,6 +9,7 @@
   background-color: #f8faff;
   position: relative;
   z-index: 1;
+  font-family: "Poppins", sans-serif;
 }
 
 /* ===== TITRE ===== */
